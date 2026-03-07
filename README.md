@@ -197,3 +197,8 @@ python update_poster_urls.py
 - 确保 `all-MiniLM-L6-v2` 模型目录存在，否则推荐系统将无法正常工作
 - 首次运行时，推荐系统会构建内容矩阵，可能需要一些时间
 - 电影海报更新脚本需要网络连接，以便从IMDb获取海报URL
+
+## 数据集来源
+
+本项目使用的电影数据集来自：
+- [IMDB Top 950 Movies Dataset (2025)](https://www.kaggle.com/datasets/vedikagupta0/imdb-top-950-movies-dataset-2025)
