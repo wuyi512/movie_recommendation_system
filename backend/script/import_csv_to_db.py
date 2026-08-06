@@ -29,7 +29,7 @@ try:
     from selenium.webdriver.common.by import By
     from selenium.webdriver.support.ui import WebDriverWait
     from selenium.webdriver.support import expected_conditions as EC
-    from selenium.common.exceptions import TimeoutException, NoSuchElementException
+    from selenium.common.exceptions import TimeoutException, NoSuchElementException, InvalidSessionIdException
     SELENIUM_AVAILABLE = True
 except ImportError:
     SELENIUM_AVAILABLE = False
@@ -122,34 +122,44 @@ def init_database():
 
 
 def create_driver():
-    """创建无头Chrome浏览器实例"""
+    """创建 Chrome 浏览器实例（含反检测参数，避免 IMDb 返回 403）"""
     options = Options()
-    # 无头模式：不显示浏览器窗口，后台运行
-    options.add_argument('--headless')
-    # Linux 服务器环境下需要的安全参数
+    options.add_argument('--headless=new')
     options.add_argument('--no-sandbox')
-    # 禁用 /dev/shm（共享内存），避免 Docker 等容器环境下内存不足
     options.add_argument('--disable-dev-shm-usage')
-    # 禁用 GPU 加速，减少资源消耗
     options.add_argument('--disable-gpu')
-    # 设置浏览器窗口大小，影响页面渲染
     options.add_argument('--window-size=1920,1080')
-    # 设置浏览器语言为英文
     options.add_argument('--lang=en-US')
-    # 自定义 User-Agent
-    options.add_argument('user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36')
-    # 禁用自动化检测标志，避免被网站识别为爬虫
+    options.add_argument(
+        'user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
+        'AppleWebKit/537.36 (KHTML, like Gecko) '
+        'Chrome/128.0.0.0 Safari/537.36'
+    )
     options.add_argument('--disable-blink-features=AutomationControlled')
-    options.add_experimental_option("excludeSwitches", ["enable-automation"])
+    options.add_argument('--disable-features=VizDisplayCompositor')
+    options.add_experimental_option('excludeSwitches', ['enable-automation'])
+    options.add_experimental_option('useAutomationExtension', False)
 
-    # 如果 webdriver-manager 可用，自动下载匹配的 ChromeDriver
     if WDM_AVAILABLE:
         service = Service(ChromeDriverManager().install())
         driver = webdriver.Chrome(service=service, options=options)
     else:
         driver = webdriver.Chrome(options=options)
 
-    # 设置页面加载超时时间为 60 秒
+    # 抹掉 navigator.webdriver 标志
+    try:
+        driver.execute_cdp_cmd(
+            'Page.addScriptToEvaluateOnNewDocument',
+            {
+                'source': (
+                    'Object.defineProperty(navigator, "webdriver", '
+                    '{get: () => undefined});'
+                )
+            },
+        )
+    except Exception:
+        pass
+
     driver.set_page_load_timeout(60)
     return driver
 
@@ -172,11 +182,39 @@ def extract_poster_url_with_selenium(driver, mediaviewer_url, max_retries=2):
 
             # 从 img 标签提取
             imgs = driver.find_elements(By.TAG_NAME, 'img')
+            found_srcs = []
             for img in imgs:
                 src = img.get_attribute('src') or ''
+                found_srcs.append(src)
                 if 'm.media-amazon.com' in src and ('MV5' in src or 'images/M' in src):
                     return src
 
+            # 精确匹配失败，尝试宽泛匹配：任何 m.media-amazon.com 图片
+            for src in found_srcs:
+                if 'm.media-amazon.com' in src:
+                    return src
+
+            # 都没匹配到，打印找到的所有图片 URL + 页面诊断信息以便排查
+            page_title = ''
+            page_url = ''
+            html_snippet = ''
+            try:
+                page_title = driver.title or ''
+            except Exception:
+                pass
+            try:
+                page_url = driver.current_url or ''
+            except Exception:
+                pass
+            try:
+                html_snippet = (driver.page_source or '')[:200]
+            except Exception:
+                pass
+            logger.info(
+                f"  页面图片URL: {[s[:100] for s in found_srcs if s]}"
+                f"  title={page_title!r}  url={page_url}"
+                f"  html[:200]={html_snippet!r}"
+            )
             return None
         except TimeoutException:
             logger.info(f"  超时 (尝试 {attempt + 1}/{max_retries + 1})")
@@ -189,8 +227,10 @@ def extract_poster_url_with_selenium(driver, mediaviewer_url, max_retries=2):
                     pass
                 continue
             return 'TIMEOUT'
+        except InvalidSessionIdException:
+            return 'SESSION_DEAD'
         except Exception as e:
-            print(f"  Selenium提取失败: {e}")
+            logger.error(f"  Selenium提取失败: {e}")
             if attempt < max_retries:
                 time.sleep(2)
                 continue
@@ -209,7 +249,7 @@ def download_poster(img_url, save_path):
             f.write(response.content)
         return True
     except Exception as e:
-        print(f"  下载海报失败: {e}")
+        logger.error(f"  下载海报失败: {e}")
         return False
 
 
@@ -235,6 +275,7 @@ def import_movies_from_csv(csv_file, download_posters=True, max_posters=None, po
 
     # 统计计数器
     success_count = 0
+    skip_count = 0          # 已存在跳过的电影数
     fail_count = 0
     poster_success = 0
     poster_fail = 0
@@ -244,12 +285,12 @@ def import_movies_from_csv(csv_file, download_posters=True, max_posters=None, po
     # 启动 Selenium 浏览器驱动（用于海报抓取）
     driver = None
     if download_posters and SELENIUM_AVAILABLE:
-        print("启动Chrome浏览器（无头模式）...")
+        logger.info("启动Chrome浏览器（无头模式）...")
         driver = create_driver()
-        print("浏览器已启动")
+        logger.info("浏览器已启动")
     elif download_posters and not SELENIUM_AVAILABLE:
-        print("警告：未安装selenium，海报下载功能不可用")
-        print("安装命令：pip install selenium webdriver-manager")
+        logger.warning("警告：未安装selenium，海报下载功能不可用")
+        logger.warning("安装命令：pip install selenium webdriver-manager")
         download_posters = False
 
     # 使用 utf-8-sig 编码打开 CSV（兼容带 BOM 的 UTF-8 文件）
@@ -258,7 +299,7 @@ def import_movies_from_csv(csv_file, download_posters=True, max_posters=None, po
 
         # 校验 CSV 文件是否有效
         if not reader.fieldnames:
-            print("错误：CSV文件表头为空")
+            logger.error("错误：CSV文件表头为空")
             conn.close()
             if driver:
                 driver.quit()
@@ -307,18 +348,17 @@ def import_movies_from_csv(csv_file, download_posters=True, max_posters=None, po
                             logger.info(f"[{idx}/{total}] 提取海报: {title}")
                             img_url = extract_poster_url_with_selenium(driver, poster_url)
 
-                            # 超时后重启浏览器，避免后续请求全部失败
-                            if img_url == 'TIMEOUT':
-                                logger.info("  浏览器超时，重启中...")
+                            # 超时或会话失效后重启浏览器
+                            if img_url in ('TIMEOUT', 'SESSION_DEAD'):
+                                logger.info("  浏览器异常，重启中...")
                                 try:
                                     driver.quit()
                                 except:
                                     pass
                                 driver = create_driver()
                                 driver_restarts += 1
-                                # 重启后重试一次
                                 img_url = extract_poster_url_with_selenium(driver, poster_url, max_retries=0)
-                                if img_url == 'TIMEOUT':
+                                if img_url in ('TIMEOUT', 'SESSION_DEAD'):
                                     img_url = None
 
                             # 下载海报到本地
@@ -357,34 +397,41 @@ def import_movies_from_csv(csv_file, download_posters=True, max_posters=None, po
                 imdb_rating = float(row['IMDb Rating']) if row.get('IMDb Rating') else None
 
                 # ---- 写入电影数据到数据库 ----
-                cursor.execute('''
-                    INSERT OR REPLACE INTO movies
-                    (rank, title, imdb_rating, votes, poster_url, poster_local_path, video_url, meta_score,
-                     director, description, writers, stars, summary, worldwide_gross)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ''', (
-                    rank,
-                    title,
-                    imdb_rating,
-                    row.get('Votes', ''),
-                    poster_url,
-                    poster_local_path,
-                    row.get('Video URL', ''),
-                    meta_score,
-                    row.get('Director', ''),
-                    row.get('Description', ''),
-                    row.get('Writers', ''),
-                    row.get('Stars', ''),
-                    row.get('Summary', ''),
-                    worldwide_gross
-                ))
+                # 先检查是否已存在（按 rank 去重，避免重复导入导致 ID 跳跃）
+                cursor.execute('SELECT id, poster_local_path FROM movies WHERE rank = ?', (rank,))
+                existing = cursor.fetchone()
 
-                # 获取刚插入的电影 ID（INSERT OR REPLACE 时 lastrowid 可能为空）
-                movie_id = cursor.lastrowid
-                if not movie_id:
-                    cursor.execute('SELECT id FROM movies WHERE rank = ?', (rank,))
-                    result = cursor.fetchone()
-                    movie_id = result[0] if result else None
+                if existing:
+                    # 电影已存在，跳过 INSERT，但保留 movie_id 用于后续标签处理
+                    movie_id = existing[0]
+                    skip_count += 1
+                else:
+                    cursor.execute('''
+                        INSERT INTO movies
+                        (rank, title, imdb_rating, votes, poster_url, poster_local_path, video_url, meta_score,
+                         director, description, writers, stars, summary, worldwide_gross)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ''', (
+                        rank,
+                        title,
+                        imdb_rating,
+                        row.get('Votes', ''),
+                        poster_url,
+                        poster_local_path,
+                        row.get('Video URL', ''),
+                        meta_score,
+                        row.get('Director', ''),
+                        row.get('Description', ''),
+                        row.get('Writers', ''),
+                        row.get('Stars', ''),
+                        row.get('Summary', ''),
+                        worldwide_gross
+                    ))
+                    movie_id = cursor.lastrowid
+                    if not movie_id:
+                        cursor.execute('SELECT id FROM movies WHERE rank = ?', (rank,))
+                        result = cursor.fetchone()
+                        movie_id = result[0] if result else None
 
                 # ---- 处理标签（Tags） ----
                 if movie_id:
@@ -417,6 +464,62 @@ def import_movies_from_csv(csv_file, download_posters=True, max_posters=None, po
     # 最终提交所有未保存的数据
     conn.commit()
 
+    # ---- 海报补全：扫描缺失海报的电影并尝试下载 ----
+    if download_posters and driver:
+        cursor.execute(
+            'SELECT rank, title, poster_url FROM movies '
+            'WHERE poster_local_path IS NULL AND poster_url IS NOT NULL AND poster_url != \'\''
+        )
+        missing_posters = cursor.fetchall()
+        if missing_posters:
+            logger.info(f"\n检测到 {len(missing_posters)} 部电影缺少海报，开始补全...")
+            poster_fix_success = 0
+            poster_fix_fail = 0
+            for rank, title, poster_url in missing_posters:
+                try:
+                    filename = get_safe_filename(title, rank)
+                    save_path = os.path.join(POSTERS_DIR, filename)
+                    # 如果文件已存在（可能之前下载过但路径没写入 DB），直接更新
+                    if os.path.exists(save_path) and os.path.getsize(save_path) > 0:
+                        poster_local_path = os.path.join('posters', filename).replace('\\', '/')
+                        cursor.execute('UPDATE movies SET poster_local_path=? WHERE rank=?',
+                                     (poster_local_path, rank))
+                        conn.commit()
+                        poster_fix_success += 1
+                        continue
+
+                    logger.info(f"  补全海报 [{rank}] {title}")
+                    img_url = extract_poster_url_with_selenium(driver, poster_url)
+
+                    if img_url in ('TIMEOUT', 'SESSION_DEAD'):
+                        logger.info("  浏览器异常，重启中...")
+                        try:
+                            driver.quit()
+                        except:
+                            pass
+                        driver = create_driver()
+                        img_url = extract_poster_url_with_selenium(driver, poster_url, max_retries=0)
+                        if img_url in ('TIMEOUT', 'SESSION_DEAD'):
+                            img_url = None
+
+                    if img_url and download_poster(img_url, save_path):
+                        poster_local_path = os.path.join('posters', filename).replace('\\', '/')
+                        cursor.execute('UPDATE movies SET poster_local_path=? WHERE rank=?',
+                                     (poster_local_path, rank))
+                        conn.commit()
+                        poster_fix_success += 1
+                        logger.info(f"  已补全: {filename}")
+                    else:
+                        poster_fix_fail += 1
+                        if img_url:
+                            logger.error(f"  下载失败 [{rank}] {title}: {img_url}")
+                        else:
+                            logger.error(f"  未找到海报 [{rank}] {title}: 页面未匹配到图片URL")
+                except Exception as e:
+                    poster_fix_fail += 1
+                    logger.error(f"  补全海报失败 [{rank}] {title}: {e}")
+            logger.info(f"海报补全完成 - 成功: {poster_fix_success}, 失败: {poster_fix_fail}")
+
     # 关闭浏览器驱动
     if driver:
         driver.quit()
@@ -432,7 +535,7 @@ def import_movies_from_csv(csv_file, download_posters=True, max_posters=None, po
     conn.close()
 
     logger.info(f"\n导入完成！")
-    logger.info(f"电影数据 - 成功: {success_count} 部, 失败: {fail_count} 部")
+    logger.info(f"电影数据 - 新增: {success_count} 部, 跳过(已存在): {skip_count} 部, 失败: {fail_count} 部")
     if download_posters:
         logger.info(f"海报下载 - 成功: {poster_success}, 失败: {poster_fail}, 跳过: {poster_skipped}")
         logger.info(f"浏览器重启次数: {driver_restarts}")
@@ -457,17 +560,28 @@ def import_movies():
         logger.error(f"错误：找不到CSV文件: {csv_file}")
         return
 
-    # 检查是否已有数据，避免重复导入
+    # 检查是否已有数据
     force = '--force' in sys.argv
-    if not force and os.path.exists(DATABASE_PATH):
+    if force and os.path.exists(DATABASE_PATH):
+        # --force：清空旧数据，从头导入
+        conn = sqlite3.connect(DATABASE_PATH)
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM movie_tags")
+        cursor.execute("DELETE FROM tags")
+        cursor.execute("DELETE FROM movies")
+        # 重置自增计数器，让 ID 从 1 开始
+        cursor.execute("DELETE FROM sqlite_sequence")
+        conn.commit()
+        conn.close()
+        logger.info("已清空旧数据，将重新导入")
+    elif not force and os.path.exists(DATABASE_PATH):
         conn = sqlite3.connect(DATABASE_PATH)
         cursor = conn.cursor()
         cursor.execute("SELECT COUNT(*) FROM movies")
         existing_count = cursor.fetchone()[0]
         conn.close()
         if existing_count > 0:
-            logger.info(f"数据库已有 {existing_count} 部电影数据，跳过导入（使用 --force 强制重新导入）")
-            return
+            logger.info(f"数据库已有 {existing_count} 部电影数据，将跳过已存在的电影并自动补全缺失海报")
 
     # 解析命令行参数
     download = '--no-posters' not in sys.argv

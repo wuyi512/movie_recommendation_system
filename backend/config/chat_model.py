@@ -3,6 +3,7 @@ from langchain_openai import ChatOpenAI
 
 from common import *
 from config import config_manager
+from .logger import logger
 
 API_KEY = config_manager.get(AI_OPENAI_API_KEY) # type: ignore
 API_URL = config_manager.get(AI_OPENAI_BASE_URL) # type: ignore
@@ -15,11 +16,11 @@ def test_api_config():
     try:
         client = OpenAI(api_key=API_KEY, base_url=API_URL, timeout=10) # type: ignore
         client.models.list()
-        print("校验成功")
+        logger.info("校验成功")
     except APIConnectionError:
-        print("API-KEY 和 API-URL 配置错误")
+        logger.error("API-KEY 和 API-URL 配置错误")
     except Exception as e:
-        print(f"其他异常: {str(e)}")
+        logger.error(f"其他异常: {str(e)}")
 
 
 chat_model = ChatOpenAI(

@@ -1,3 +1,5 @@
+import os
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, scoped_session, declarative_base
 
@@ -7,8 +9,11 @@ from config import config_manager
 
 path = get_project_root() / "database" / (config_manager.get(DB_PATH)) # type: ignore
 
+if not path.exists():
+    os.makedirs(path.parent, exist_ok=True)
+
 # 创建数据库引擎
-engine = create_engine(f"sqlite:///{path}")
+engine = create_engine(f"sqlite:///{path}", echo=True)
 
 # 创建ORM基类
 Base = declarative_base()

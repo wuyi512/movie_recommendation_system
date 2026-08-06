@@ -68,12 +68,13 @@ def get_movie_info() -> list[Document]:
             tag_names = [tag.name for tag in tags]
 
             # 构建 LangChain Document：将电影文本信息拼接为 page_content
+            # 注意：ChromaDB metadata 只接受 str/int/float/bool，列表和 None 需转换
             document = Document(
                 page_content=f"{movie.title} {movie.director} {movie.stars} {movie.description} {movie.summary} {' '.join(tag_names)}",
                 metadata={
                     "id": movie.id,
-                    "tags": tag_names,
-                    "poster_local_path": movie.poster_local_path,
+                    "tags": ", ".join(tag_names) if tag_names else "",  # list → 逗号分隔字符串
+                    "poster_local_path": movie.poster_local_path or "",  # None → 空字符串
                 }
             )
             documents.append(document)

@@ -6,7 +6,7 @@
 from sqlalchemy import select
 
 from common import *
-from config import SessionLocal
+from config import SessionLocal, logger
 from schemas import MovieTag, Movie, Tag
 from vo import Movies, Tags
 
@@ -51,9 +51,12 @@ async def get_movie_by_id(movie_id: str | int) -> Movies | None:
     session = SessionLocal()
 
     # 查询电影基本信息
+    logger.debug(f"查询电影 ID: {movie_id}")
     movie_select = select(Movie).where(Movie.id == movie_id)
     movie_res = session.execute(movie_select).scalar_one_or_none()
+    logger.debug(f"查询电影 ID: {movie_id} 结果: {movie_res}")
     if movie_res is None:
+        logger.error(f"电影 ID: {movie_id} 不存在")
         return None
 
     # 查询该电影的所有标签关联
@@ -61,13 +64,16 @@ async def get_movie_by_id(movie_id: str | int) -> Movies | None:
     movie_tags_res = session.execute(movie_tags_select).scalars().all()
 
     if not movie_tags_res:
+        logger.error(f"电影 ID: {movie_id} 无标签关联")
         return movie_to_movies(movie_res, None)
 
     # 根据标签 ID 批量查询标签名称
     tag_select = select(Tag).where(Tag.id.in_([mt.tag_id for mt in movie_tags_res]))
     tag_res = session.execute(tag_select).scalars().all()
     if not tag_res:
+        logger.error(f"电影 ID: {movie_id} 标签关联为空")
         return movie_to_movies(movie_res, None)
+    logger.debug(f"查询电影 ID: {movie_id} 标签关联: {tag_res}")
     return movie_to_movies(movie_res, list(tag_res))
 
 async def get_movie_by_ids(movie_ids: list[int] | list[str] | None) -> list[Movies] | None:
@@ -78,10 +84,15 @@ async def get_movie_by_ids(movie_ids: list[int] | list[str] | None) -> list[Movi
     返回 Movies 列表。空列表返回 None。
     """
     if movie_ids is None:
+        logger.error("电影 ID 列表为空")
         return None
     movie_list = []
+    logger.debug(f"查询电影 ID 列表: {movie_ids}")
     for movie_id in movie_ids:
-        movie_list.append(await get_movie_by_id(movie_id))
+        movie = await get_movie_by_id(movie_id)
+        if movie is not None:
+            movie_list.append(movie)
+    logger.debug(f"查询电影 ID 列表: {movie_ids} 结果: {movie_list}")
     return movie_list if len(movie_list) > 0 else None
 
 async def get_movie_page(page: int = 1, page_size: int = 10) -> list[Movies] | None:
@@ -99,5 +110,7 @@ async def get_movie_page(page: int = 1, page_size: int = 10) -> list[Movies] | N
         page=2, page_size=10 → ids = [10, 11, ..., 19]
     """
     # 计算当前页的 ID 范围：page=1 时取 0~9，page=2 时取 10~19
-    ids = [i for i in range(page * page_size - page_size, page * page_size)]
+    logger.debug(f"查询页码: {page}, 每页数量: {page_size}")
+    ids = [i for i in range(page * page_size - page_size + 1, page * page_size + 1)]
+    logger.debug(f"查询页码: {page}, 每页数量: {page_size} 结果: {ids}")
     return await get_movie_by_ids(ids)

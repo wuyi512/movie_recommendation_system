@@ -79,8 +79,8 @@ class RerankerModel:
             "fps": 1,
         }
         scores = self._vl_reranker.process(inputs) # type: ignore
-        # Tensor → Python float
-        return [s.item() for s in scores]
+        # Tensor → Python float（兼容已为 float 的情况）
+        return [s.item() if hasattr(s, 'item') else float(s) for s in scores]
 
 
 # 模块级单例：全局统一入口，import 即可用

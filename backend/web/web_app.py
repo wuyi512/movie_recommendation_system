@@ -2,9 +2,8 @@ from fastapi import FastAPI, Request
 from fastapi.concurrency import asynccontextmanager
 from fastapi.responses import PlainTextResponse
 
-from config import logger, config_manager, test_api_config
-from utils import add_backend_path_to_sys_path
-from script import import_movies, movie_to_chroma
+from config import logger
+from .routers import recommend_router, movie_router
 
 
 async def startup():
@@ -35,3 +34,5 @@ def sysetem_exception_handler(request: Request, exc: Exception):
     )
 
 app.add_exception_handler(Exception, sysetem_exception_handler)
+app.include_router(recommend_router)
+app.include_router(movie_router)

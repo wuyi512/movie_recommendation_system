@@ -4,9 +4,9 @@ from service import get_movie_page, get_movie_by_id
 from vo import Movies
 
 
-router = APIRouter(prefix="/api/movies", tags=["movies"])
+movie_router = APIRouter(prefix="/api/movies", tags=["movies"])
 
-@router.get("/list")
+@movie_router.get("/list")
 async def get_movie_list(
     page: int = Query(1, description="页码", alias="page"),
     page_size: int = Query(10, description="每页数量", alias="page_size")
@@ -23,7 +23,7 @@ async def get_movie_list(
     """
     return await get_movie_page(page, page_size)
 
-@router.get("/{movie_id}")
+@movie_router.get("/{movie_id}")
 async def get_movie_detail(
     movie_id: str | int,
     ) -> Movies | None:

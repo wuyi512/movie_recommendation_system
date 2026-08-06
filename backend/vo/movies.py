@@ -9,5 +9,5 @@ class Movies(BaseModel):
     title: str
     director: str
     actor: str
-    img_path: str
+    img_path: Optional[str]
     tags: Optional[list[Tags]] = []

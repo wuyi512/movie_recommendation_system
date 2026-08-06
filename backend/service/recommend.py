@@ -1,7 +1,7 @@
 from config import (
     embedding_model,          # 文本嵌入模型（单例），将查询文本转为向量
     get_movie_collection,     # 获取 ChromaDB 电影集合，用于向量检索
-    config_manager,           # 配置管理器（单例），读取 YAML 配置
+    logger,
     reranker_model            # 重排序模型（单例），对召回结果重新打分
 )
 
@@ -37,7 +37,18 @@ async def get_recommendations(
     )
 
     if results is None:
+        logger.error("ChromaDB 查询失败")
         return None
+
+    # 打印 ChromaDB 召回结果（调试用）
+    logger.debug(f"\n{'='*60}")
+    logger.debug(f"[ChromaDB] 查询: {query}")
+    logger.debug(f"[ChromaDB] 召回数量: {len(results['ids'][0])}")
+    logger.debug(f"[ChromaDB] IDs:       {results['ids'][0]}")
+    logger.debug(f"[ChromaDB] Distances: {[f'{d:.4f}' for d in results['distances'][0]]}") # type: ignore
+    logger.debug(f"[ChromaDB] Metadatas: {results['metadatas'][0]}") # type: ignore
+    logger.debug(f"[ChromaDB] Documents: {[doc[:80]+'...' if len(doc)>80 else doc for doc in results['documents'][0]]}") # type: ignore
+    logger.debug(f"{'='*60}\n")
 
     # results 是 dict，结构为：
     #   "ids":        [["id1", "id2", ...]]
@@ -53,6 +64,8 @@ async def get_recommendations(
         query=query,
         documents=retrieved_docs,  # 传入文档文本，reranker 会逐对计算相关性分数
     )
+    # 打印 Reranker 打分结果（调试用）
+    logger.debug(f"[Reranker] 打分结果: {[f'{s:.4f}' for s in scores]}")
 
     # 4. 按 reranker 分数降序排列，构建最终推荐列表
     ranked = sorted(
@@ -60,6 +73,8 @@ async def get_recommendations(
         key=lambda x: x[1],
         reverse=True,
     )
+    logger.debug(f"[Reranker] 排序结果: {[f'{score:.4f}' for _, score in ranked]}")
+
     return [
         {"id": meta["id"], "score": score}
         for meta, score in ranked

@@ -16,7 +16,7 @@ class Movie(Base):
     title: Mapped[str] = mapped_column(String)
     votes: Mapped[str] = mapped_column(String)
     poster_url: Mapped[str] = mapped_column(String)
-    poster_local_path: Mapped[str] = mapped_column(String)
+    poster_local_path: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     video_url: Mapped[str] = mapped_column(String)
     meta_score: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     director: Mapped[str] = mapped_column(String)
