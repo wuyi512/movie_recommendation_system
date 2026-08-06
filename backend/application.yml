@@ -1,0 +1,25 @@
+server:
+  port: 8080  #服务端口
+  host: 0.0.0.0 #监听所有网络接口
+  logger:
+    level: DEBUG # 日志级别: CRITICAL, ERROR, WARNING, INFO, DEBUG
+    file: logs/server.log
+
+ai:
+  openai:
+    model: qwen3.7-max-preview
+    api-key: ${OPENAI_API_KEY}
+    base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    temperature: 0.8
+    timeout: 30
+  rerank:
+    model: Qwen3-VL-Reranker-2B
+  embedding:
+    model: Qwen3-VL-Embedding-2B
+
+db:
+  sqlite:
+    path: movie_recommendation.db
+  chroma:
+    path: chroma_db
+    collection: movie_collection
