@@ -1,0 +1,103 @@
+# =============================================================================
+# 电影查询服务
+# 提供电影详情查询、批量查询和分页查询功能
+# =============================================================================
+
+from sqlalchemy import select
+
+from common import *
+from config import SessionLocal
+from schemas import MovieTag, Movie, Tag
+from vo import Movies, Tags
+
+def movie_to_movies(movie: Movie, tags: list[Tag] | None) -> Movies:
+    """将 ORM 模型 Movie 转换为 VO 对象 Movies
+
+    将数据库查询到的 Movie 实体和关联的 Tag 列表，
+    统一转换为前端使用的 Movies 视图对象。
+    """
+    return Movies(
+        id=movie.id,
+        title=movie.title,
+        director=movie.director,
+        actor=movie.stars,              # stars 字段映射为 actor（主演）
+        img_path=movie.poster_local_path,  # 海报本地路径映射为 img_path
+        tags=tag_to_tags(tags),
+        )
+
+def tag_to_tags(tag: list[Tag] | None) -> list[Tags] | None:
+    """将 ORM 模型 Tag 列表转换为 VO 对象 Tags 列表
+
+    空列表或 None 直接返回 None（前端区分"无标签"与"空列表"）。
+    """
+    if tag is None:
+        return None
+    return [Tags(
+        id=t.id,
+        name=t.name,
+        ) for t in tag]
+
+
+async def get_movie_by_id(movie_id: str | int) -> Movies | None:
+    """
+    根据电影 ID 获取电影详情（含标签）
+
+    流程：
+    1. 查询 Movie 表获取电影基本信息
+    2. 查询 MovieTag 关联表获取该电影的所有标签 ID
+    3. 查询 Tag 表获取标签名称
+    4. 组装为 Movies VO 对象返回
+    """
+    session = SessionLocal()
+
+    # 查询电影基本信息
+    movie_select = select(Movie).where(Movie.id == movie_id)
+    movie_res = session.execute(movie_select).scalar_one_or_none()
+    if movie_res is None:
+        return None
+
+    # 查询该电影的所有标签关联
+    movie_tags_select = select(MovieTag).where(MovieTag.movie_id == movie_id)
+    movie_tags_res = session.execute(movie_tags_select).scalars().all()
+
+    if not movie_tags_res:
+        return movie_to_movies(movie_res, None)
+
+    # 根据标签 ID 批量查询标签名称
+    tag_select = select(Tag).where(Tag.id.in_([mt.tag_id for mt in movie_tags_res]))
+    tag_res = session.execute(tag_select).scalars().all()
+    if not tag_res:
+        return movie_to_movies(movie_res, None)
+    return movie_to_movies(movie_res, list(tag_res))
+
+async def get_movie_by_ids(movie_ids: list[int] | list[str] | None) -> list[Movies] | None:
+    """
+    根据电影 ID 列表批量获取电影详情
+
+    逐个调用 get_movie_by_id 查询每部电影，
+    返回 Movies 列表。空列表返回 None。
+    """
+    if movie_ids is None:
+        return None
+    movie_list = []
+    for movie_id in movie_ids:
+        movie_list.append(await get_movie_by_id(movie_id))
+    return movie_list if len(movie_list) > 0 else None
+
+async def get_movie_page(page: int = 1, page_size: int = 10) -> list[Movies] | None:
+    """
+    分页获取电影列表
+
+    根据页码和每页大小计算 ID 范围，按 ID 升序分页。
+
+    Args:
+        page:      页码，从 1 开始
+        page_size: 每页数量，默认 10
+
+    Example:
+        page=1, page_size=10 → ids = [0, 1, 2, ..., 9]
+        page=2, page_size=10 → ids = [10, 11, ..., 19]
+    """
+    # 计算当前页的 ID 范围：page=1 时取 0~9，page=2 时取 10~19
+    ids = [i for i in range(page * page_size - page_size, page * page_size)]
+    return await get_movie_by_ids(ids)

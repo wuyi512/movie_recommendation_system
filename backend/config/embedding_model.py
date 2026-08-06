@@ -44,7 +44,7 @@ class EmbeddingModel:
 
         用法：
             embedding_model.encode(["文本1", "文本2"])          # 批量文本
-            embedding_model.encode([image])                    # 图片（Qwen3-VL 支持）
+            embedding_model.encode([image])                    # 图片
             embedding_model.encode(["文本"], normalize_embeddings=True)
         """
         return self._model.encode(*args, **kwargs) # type: ignore

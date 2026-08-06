@@ -4,4 +4,4 @@ from .sqlite import Base, SessionLocal
 from .chroma import get_chroma_client, get_movie_collection
 from .embedding_model import embedding_model
 from .logger import logger
-from .rerank_model import reranker_model
+from .reranker_model import reranker_model

@@ -1,4 +1,6 @@
-from pydantic import BaseModel
+from typing import Optional
+
+from pydantic import BaseModel, Field
 from .tags import Tags
 
 
@@ -7,5 +9,5 @@ class Movies(BaseModel):
     title: str
     director: str
     actor: str
-    img_url: str
-    tags: list[Tags]
+    img_path: str
+    tags: Optional[list[Tags]] = []
