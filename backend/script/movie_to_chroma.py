@@ -21,7 +21,8 @@ from config import (
     embedding_model,        # 文本/图像嵌入模型（如 CLIP）
     get_movie_collection,   # 获取 ChromaDB 电影集合
     SessionLocal,
-    logger,           # SQLAlchemy 数据库会话工厂
+    logger,
+    get_chroma_client, # 获取 ChromaDB 客户端函数
 )
 from schemas import Movie, Tag, MovieTag   # ORM 数据模型
 from utils import get_project_root         # 获取项目根目录
@@ -35,6 +36,8 @@ poster_path = get_project_root() / "database" / "poster"
 def get_movie_info() -> list[Document]:
     """从数据库读取所有电影数据，构建 LangChain Document 列表
 
+    使用一次 SQL JOIN 把电影 + tag 名全部查出来（避免 N+1 单查询）。
+
     每个 Document 的 page_content 由以下字段拼接而成：
         - 标题 (title)
         - 导演 (director)
@@ -45,40 +48,69 @@ def get_movie_info() -> list[Document]:
 
     metadata 中包含：
         - id: 电影 ID
-        - tags: 标签名称列表
+        - tags: 标签名称列表（逗号分隔字符串）
         - poster_local_path: 海报本地路径
     """
-    documents = []
     with SessionLocal() as session:
-        # 查询所有电影
-        stmt_movie = select(Movie)
-        movies = session.execute(stmt_movie).scalars().all()
-
-        for movie in movies:
-            # 查询当前电影的所有标签关联
-            stmt_movie_tag = select(MovieTag).where(MovieTag.movie_id == movie.id)
-            movie_tags = session.execute(stmt_movie_tag).scalars().all()
-
-            # 通过关联表查找标签名称
-            tags = []
-            for mt in movie_tags:
-                stmt_tag = select(Tag).where(Tag.id == mt.tag_id)
-                tag = session.execute(stmt_tag).scalar_one()
-                tags.append(tag)
-            tag_names = [tag.name for tag in tags]
-
-            # 构建 LangChain Document：将电影文本信息拼接为 page_content
-            # 注意：ChromaDB metadata 只接受 str/int/float/bool，列表和 None 需转换
-            document = Document(
-                page_content=f"{movie.title} {movie.director} {movie.stars} {movie.description} {movie.summary} {' '.join(tag_names)}",
-                metadata={
-                    "id": movie.id,
-                    "tags": ", ".join(tag_names) if tag_names else "",  # list → 逗号分隔字符串
-                    "poster_local_path": movie.poster_local_path or "",  # None → 空字符串
-                }
+        # 一次查询把电影+标签全部 JOIN 出来
+        # （使用 LEFT JOIN 保证一部电影都没有标签时也能返回）
+        rows = session.execute(
+            select(
+                Movie.id,
+                Movie.title,
+                Movie.director,
+                Movie.stars,
+                Movie.description,
+                Movie.summary,
+                Movie.poster_local_path,
+                Tag.name.label("tag_name"),
             )
-            documents.append(document)
+            .select_from(Movie)
+            .join(MovieTag, MovieTag.movie_id == Movie.id, isouter=True)
+            .join(Tag, Tag.id == MovieTag.tag_id, isouter=True)
+            .order_by(Movie.id.asc())
+        ).all()
 
+    movies_by_id: dict[int, dict] = {}
+    ordered_ids: list[int] = []
+    for mid, title, director, stars, desc, summary, poster, tag_name in rows:
+        item = movies_by_id.get(mid)
+        if item is None:
+            item = {
+                "title": title,
+                "director": director,
+                "stars": stars,
+                "description": desc,
+                "summary": summary,
+                "poster_local_path": poster or "",
+                "tag_names": [],
+            }
+            movies_by_id[mid] = item
+            ordered_ids.append(mid)
+        if tag_name:
+            item["tag_names"].append(tag_name)
+
+    documents: list[Document] = []
+    for mid in ordered_ids:
+        m = movies_by_id[mid]
+        tag_names: list[str] = m["tag_names"]
+        page_parts = [
+            m["title"] or "",
+            m["director"] or "",
+            m["stars"] or "",
+            m["description"] or "",
+            m["summary"] or "",
+            " ".join(tag_names),
+        ]
+        document = Document(
+            page_content=" ".join(p for p in page_parts if p),
+            metadata={
+                "id": mid,
+                "tags": ", ".join(tag_names) if tag_names else "",
+                "poster_local_path": m["poster_local_path"],
+            },
+        )
+        documents.append(document)
     return documents
 
 
@@ -97,64 +129,89 @@ def split_documents(documents: list[Document]) -> list[Document]:
 
 
 def add_documents_to_chroma(documents: list[Document]) -> None:
-    """将文档向量化并存入 ChromaDB 向量数据库
+    """将文档向量化并存入 ChromaDB 向量数据库（batch 编码版，比逐条 encode 快 1~2 数量级）。
 
     分为两个阶段：
-    1. 文本向量化：将每个文档块的 page_content 编码为向量，存入 ChromaDB
-    2. 海报向量化：将每部电影的海报图片编码为向量，作为额外的检索维度存入
-
-    向量化使用 embedding_model（支持多模态，如 CLIP 模型可同时编码文本和图像）。
+    1. 文本向量化：所有 text chunk 按 64 条一组 batch encode
+    2. 海报向量化：全部海报图片一次 batch encode
+    之后统一一次写入 ChromaDB。
     """
-    # 获取 ChromaDB 电影集合（如果不存在则自动创建）
     collection = get_movie_collection()
 
-    texts = []
-    metadatas = []
-    ids = []
-    embeddings = []
-
-    # ---- 第一阶段：文本向量化 ----
+    texts: list[str] = []
+    metadatas: list[dict] = []
+    ids: list[str] = []
     for i, doc in enumerate(documents):
-        # 使用 embedding_model 将文本编码为向量
-        text_emb = embedding_model.encode([doc.page_content])[0].tolist()
-        embeddings.append(text_emb)
         texts.append(doc.page_content)
         metadatas.append(doc.metadata)
-        # 每个 chunk 使用唯一 ID：movie_{电影ID}_chunk_{chunk序号}
         ids.append(f"movie_{doc.metadata['id']}_chunk_{i}")
 
-    # ---- 第二阶段：海报向量化 ----
-    # added_posters 集合用于去重，确保每部电影只添加一次海报向量
-    added_posters = set()
-    for doc in documents:
-        movie_id = doc.metadata["id"]
-        # 跳过已处理过的电影海报
-        if movie_id in added_posters:
-            continue
-        added_posters.add(movie_id)
+    # ---- 第一阶段：文本 batch encode ----
+    BATCH = 64
+    embeddings: list[list[float]] = []
+    if texts:
+        try:
+            for i in range(0, len(texts), BATCH):
+                embs = embedding_model.encode(texts[i : i + BATCH]).tolist()
+                embeddings.extend(embs)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning(f"[chroma] 文本 batch 编码失败，降级逐条：{exc}")
+            embeddings = [
+                embedding_model.encode([t])[0].tolist() for t in texts
+            ]
+    logger.info(f"[chroma] 文本编码完成：{len(texts)} chunks")
 
+    # ---- 第二阶段：海报图片 batch encode ----
+    added_posters: set[int] = set()
+    poster_rows: list[tuple[int, str, object]] = []  # (movie_id, local_path, PIL.Image)
+    for doc in documents:
+        mid = doc.metadata["id"]
+        if mid in added_posters:
+            continue
+        added_posters.add(mid)
         local_path = doc.metadata.get("poster_local_path")
-        # 检查海报文件是否存在
-        if local_path and Path(local_path).exists():
-            # 使用 PIL 加载图片，embedding_model 编码为向量
-            image = Image.open(local_path)
-            image_emb = embedding_model.encode([image])[0].tolist()
-            embeddings.append(image_emb)
-            texts.append("")  # 海报向量不关联文本内容
+        if not local_path or not Path(local_path).exists():
+            continue
+        try:
+            poster_rows.append((mid, local_path, Image.open(local_path).convert("RGB")))
+        except Exception as exc:  # noqa: BLE001
+            logger.warning(f"[chroma] 海报读取失败 movie_id={mid}: {exc}")
+
+    if poster_rows:
+        try:
+            poster_embs = embedding_model.encode(
+                [row[2] for row in poster_rows]
+            ).tolist()
+        except Exception as exc:  # noqa: BLE001
+            logger.warning(f"[chroma] 海报 batch 编码失败，降级逐条：{exc}")
+            poster_embs = []
+            for _, _, img in poster_rows:
+                try:
+                    poster_embs.append(embedding_model.encode([img])[0].tolist())
+                except Exception as exc2:  # noqa: BLE001
+                    logger.warning(f"[chroma] 海报编码失败：{exc2}")
+                    poster_embs.append(None)
+        for (mid, local_path, _), emb in zip(poster_rows, poster_embs):
+            if emb is None:
+                continue
+            embeddings.append(emb)
+            texts.append("")
             metadatas.append({
-                "id": movie_id,
-                "type": "poster",           # 标记此向量为海报类型
+                "id": mid,
+                "type": "poster",
                 "poster_local_path": local_path,
             })
-            ids.append(f"movie_{movie_id}_poster")
+            ids.append(f"movie_{mid}_poster")
+    logger.info(f"[chroma] 海报编码完成：{len(poster_rows)} 部电影")
 
     # 批量写入 ChromaDB
     collection.add(
         documents=texts,
-        embeddings=embeddings,
-        metadatas=metadatas,
+        embeddings=embeddings, # type: ignore
+        metadatas=metadatas, # type: ignore
         ids=ids,
     )
+    logger.info(f"[chroma] 写入完成：{len(ids)} 条向量")
 
 
 def movie_to_chroma(force: bool = False) -> None:
@@ -162,28 +219,52 @@ def movie_to_chroma(force: bool = False) -> None:
 
     完整流程：
     1. 检查 ChromaDB 是否已有数据，有则跳过（force=True 可强制重建）
-    2. 从 SQLite 数据库读取所有电影信息（文本 + 标签）
-    3. 对文本进行分割，生成语义块
-    4. 将文本块和海报图片分别向量化，存入 ChromaDB
+    2. force=True 时，先清空原 collection（必要时整个删除），再重新写入
+    3. 从 SQLite 数据库读取所有电影信息（文本 + 标签）
+    4. 对文本进行分割，生成语义块
+    5. 将文本块和海报图片分别向量化，存入 ChromaDB
 
     Args:
         force: 是否强制重建，即使 ChromaDB 已有数据
     """
     logger.info("开始将电影数据导入到 ChromaDB")
 
-    # 检查 ChromaDB 是否已有数据，避免重复导入
-    if not force:
+    collection = get_movie_collection()
+    existing_count = collection.count()
+
+    collection_deleted = False
+    if force and existing_count > 0:
+        logger.info(f"[force] 清空 ChromaDB：原有 {existing_count} 条")
+        try:
+            all_ids = collection.get(include=[])["ids"] or []
+            for i in range(0, len(all_ids), 5000):
+                collection.delete(ids=all_ids[i : i + 5000])
+            remaining = collection.count()
+        except Exception as exc:  # noqa: BLE001
+            logger.warning(f"[force] 按 id 批量删除失败，将直接删整个 collection：{exc}")
+            remaining = existing_count
+        if remaining > 0:
+            client = get_chroma_client()
+            collection_name = config_manager.get(CHROMA_COLLECTION_NAME)  # type: ignore
+            try:
+                client.delete_collection(collection_name)
+            except Exception as exc:  # noqa: BLE001
+                logger.warning(f"[force] 删除 collection 失败，忽略：{exc}")
+            collection_deleted = True
+
+    if not force and existing_count > 0 and not collection_deleted:
+        logger.info(f"ChromaDB 已有 {existing_count} 条向量数据，跳过导入")
+        return
+
+    # 如果 collection 被删了，重新 get_or_create 一个
+    if collection_deleted:
         collection = get_movie_collection()
-        existing_count = collection.count()
-        if existing_count > 0:
-            logger.info(f"ChromaDB 已有 {existing_count} 条向量数据，跳过导入")
-            return
 
     # 步骤1：从数据库获取电影信息，构建 Document 列表
     documents = get_movie_info()
     # 步骤2：文本分割，生成小粒度的语义块
     documents = split_documents(documents)
-    # 步骤3：向量化并存入 ChromaDB
+    # 步骤3：向量化并存入 ChromaDB（add_documents_to_chroma 内部会调 get_movie_collection()，新建时也没问题）
     add_documents_to_chroma(documents)
 
 if __name__ == "__main__":

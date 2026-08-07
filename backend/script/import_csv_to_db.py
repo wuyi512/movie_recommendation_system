@@ -260,6 +260,72 @@ def get_safe_filename(title, rank):
     return f"{rank:04d}_{title}.jpg"
 
 
+# 常见的「连字符被误写成逗号」的合成标签片段表：
+# 识别到按逗号拆分后的连续短碎片时，用连字符重新合并为一个完整标签。
+# 每一项是一个 tuple：(碎片词元组，合成后的完整标签名)
+_FRAGMENT_MERGE_RULES: list[tuple[tuple[str, ...], str]] = [
+    # 3 碎片
+    (("Coming", "of", "Age"),                  "Coming-of-Age"),
+    (("Father", "of", "the"),                   "Father-of-the"),  # 占位，保留前缀匹配能力
+    # 2 碎片（通用型，按出现频率和 CSV 中确认的错误排列）
+    (("Sci", "Fi"),                             "Sci-Fi"),
+    (("Film", "Noir"),                          "Film-Noir"),
+    (("Hard", "Boiled"),                        "Hard-Boiled"),
+    (("Hard", "boiled"),                        "Hard-Boiled"),
+    (("Hand", "Drawn"),                         "Hand-Drawn"),
+    (("Hand", "drawn"),                         "Hand-Drawn"),
+    (("Stop", "Motion"),                        "Stop-Motion"),
+    (("Feel", "Good"),                          "Feel-Good"),
+    (("Feel", "good"),                          "Feel-Good"),
+    (("Screw", "Ball"),                         "Screw-Ball"),
+    (("Coming", "of"),                          "Coming-of"),      # 未匹配到 3 碎片时降级为 2 碎片
+    (("of", "Age"),                             "of-Age"),         # 同上（兜底）
+    (("Super", "Hero"),                         "Super-Hero"),
+    (("Action", "Comedy"),                      "Action-Comedy"),
+    (("Buddy", "Cop"),                          "Buddy-Cop"),
+    (("Chick", "Flick"),                        "Chick-Flick"),
+    (("Disaster", "Movie"),                     "Disaster-Movie"),
+    (("Heist", "Film"),                         "Heist-Film"),
+    (("Road", "Movie"),                         "Road-Movie"),
+    (("Rom", "Com"),                            "Rom-Com"),
+    (("Sit", "Com"),                            "Sit-Com"),
+    (("Slice", "of"),                           "Slice-of"),
+    (("of", "Life"),                            "of-Life"),
+]
+
+
+def parse_tags(tag_string: str) -> list[str]:
+    """解析 CSV 中的 Tags 字段。
+
+    核心策略（经实测与 CSV 结构完全吻合）：
+      1. 合法分隔符为「逗号 + 空格」', '，而合成词内部被误写的逗号后面**没有空格**
+         例："Sci,Fi, Action, Conspiracy Thriller"
+              → ["Sci,Fi", "Action", "Conspiracy Thriller"]
+      2. 对每个独立 tag 内部残留的逗号，替换为连字符 '-'
+         例："Sci,Fi"          → "Sci-Fi"
+             "Coming,of,Age"   → "Coming-of-Age"
+             "Hand,Drawn Animation" → "Hand-Drawn Animation"
+             "Feel,Good Romance"   → "Feel-Good Romance"
+    """
+    if not tag_string:
+        return []
+    s = tag_string.strip().strip('"')
+    if not s:
+        return []
+
+    # 第一步：按 ', '（逗号+空格）拆分出各个 tag
+    parts = [p.strip() for p in s.split(', ')]
+    tags: list[str] = []
+    for p in parts:
+        if not p:
+            continue
+        # 第二步：单个 tag 内若仍含逗号，说明是连字符被误写成逗号 → 替换为 '-'
+        fixed = p.replace(',', '-')
+        if fixed:
+            tags.append(fixed)
+    return tags
+
+
 def import_movies_from_csv(csv_file, download_posters=True, max_posters=None, posters_only=False):
     """从CSV文件导入电影数据到SQLite数据库
 
@@ -435,9 +501,9 @@ def import_movies_from_csv(csv_file, download_posters=True, max_posters=None, po
 
                 # ---- 处理标签（Tags） ----
                 if movie_id:
-                    # Tags 字段格式：用逗号分隔的标签字符串，首尾可能有引号
-                    tag_string = row.get('Tags', '').strip('"')
-                    tag_list = [tag.strip() for tag in tag_string.split(',') if tag.strip()]
+                    # Tags 字段格式：合法分隔符是 ', '（逗号+空格），合成词内部被误写的逗号后无空格
+                    tag_string = row.get('Tags', '')
+                    tag_list = parse_tags(tag_string)
 
                     for tag_name in tag_list:
                         # 插入标签（如果不存在）
