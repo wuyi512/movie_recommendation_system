@@ -1,255 +1,336 @@
-# 电影推荐系统 V2.0 README（Chroma轻量向量库版）
-## 版本迭代说明
-V1.0：单文本MiniLM、内存临时向量，重启丢失向量，检索慢、不支持图文。
-V2.0 轻量化升级：
-1. 全套**2B多模态轻量模型**（Embedding+Reranker均2B，8G显存流畅运行）
-2. 向量库替换为 **Chroma本地文件向量库**，舍弃Milvus，不用Docker、不用启动独立服务，单文件持久化向量
-3. 两阶段检索：Chroma粗召回 + Qwen3-VL-Reranker-2B多模态精排
-4. 支持文搜电影、海报图搜电影、图文混合检索
-5. 自动模型下载、权重校验、GPU/CPU自动兼容
-6. 保留原有协同过滤，实现「多模态语义+用户评分」混合推荐
+# 电影推荐系统 V2.0
 
-### V2.0 对比V1.0核心升级点
-1. **AI模型轻量化（双2B）**
-弃用MiniLM，通义千问多模态套件：
-- Qwen3-VL-Embedding-2B：图文统一编码，输出2048维向量
-- Qwen3-VL-Reranker-2B：多模态交叉重排，低显存友好
-- 内置魔搭ModelScope自动断点下载，自动校验分片完整性
-2. **向量存储轻量化（Chroma本地库）**
-- 纯本地文件夹持久化向量，无需后台服务、无端口占用、不用Docker
-- 950条电影数据存储占用极小，重启自动加载向量，不会丢失
-- 极简API，封装好批量插入、相似度检索、增量更新
-3. **推荐链路：两阶段混合推荐**
-粗召回（Chroma余弦检索Top50）→ 多模态Reranker精排打分 → 协同过滤加权融合
-4. **新增多模态能力**
-文本检索、海报图片检索、图文联合检索
-5. **工程极简优化**
-- 零额外中间件依赖，仅Python即可完整运行推荐系统
-- 前端新增图片上传、图文检索页面
-- 一键脚本：模型校验、批量向量入库、海报同步
+## 项目简介
 
-## 主要功能
-### 继承V1.0基础功能
-- 电影分页列表、电影详情展示
-- 用户注册/登录、用户观影评分
-- 基于用户评分的协同过滤推荐
-- IMDB电影海报批量自动同步
+基于**三层混合召回**的电影推荐系统。后端使用 FastAPI + SQLAlchemy + ChromaDB，前端使用 React 19 + TypeScript，结合 Qwen3-VL 系列模型（Embedding + Reranker）实现中文关键词到英文标签的精准语义匹配与重排序。
 
-### V2.0 新增功能
-1. 多模态图文检索：文字搜电影、上传海报搜相似影片
-2. 轻量两阶段精准推荐（Chroma召回+2B多模态Reranker精排）
-3. 本地Chroma向量持久化，关闭程序向量不丢失
-4. 全自动模型管理：缺失自动下载、权重损坏自动检测
-5. 增量向量入库：新增电影无需重建全部向量
+相比 V1.0（Vue + Django + MiniLM 余弦相似度），V2.0 在召回准确性、中文语义理解和推荐可解释性上有质的提升。
+
+### V1.0 → V2.0 架构升级
+
+| 维度         | V1.0                     | V2.0                                                |
+| ------------ | ------------------------ | --------------------------------------------------- |
+| **前端**     | Vue.js 3 + JS            | React 19 + TypeScript                               |
+| **后端**     | Django 6.0 + DRF         | FastAPI + Uvicorn                                   |
+| **数据库**   | Django ORM (SQLite)      | SQLAlchemy + SQLite（手动管理）                     |
+| **向量库**   | 无                       | ChromaDB                                            |
+| **嵌入模型** | all-MiniLM-L6-v2 (384维) | Qwen3-VL-Embedding-2B                               |
+| **排序模型** | 无（余弦相似度排序）     | Qwen3-VL-Reranker-2B                                |
+| **召回策略** | 单一内容推荐             | 三层混合召回（Tag硬过滤 + 向量召回 + Reranker重排） |
+| **中文支持** | 不支持                   | 中文关键词→英文标签词表映射                         |
+| **海报**     | IMDb URL 存库            | Selenium 自动下载到本地                             |
+| **环境管理** | venv + pip               | conda (environment.yaml)                            |
+| **用户认证** | 登录/注册                | 无（聚焦推荐核心）                                  |
+
+### 主要功能
+
+- 电影列表浏览（分页，每页 12 部）
+- 关键词搜索推荐（支持中文，如"科幻""动作""爱情"）
+- 三层混合召回：Tag 硬过滤 → 向量召回 → Reranker 重排
+- 电影详情弹窗（导演、主演、标签、剧情简介、影评摘要）
+- 海报本地化展示（950 部电影海报已下载到本地）
 
 ## 技术栈
+
 ### 前端
-Vue 3 + Vite
-Vue Router4、Axios、Bootstrap5、Element Plus（图片上传/预览）
 
-### 后端核心
-Python3.10+
-Django6.0 + DRF
-数值计算：NumPy、Pandas
-向量数据库：**Chroma**（本地文件型，无服务）
-多模态AI套件（全部2B）
-- Qwen3-VL-Embedding-2B 图文向量化
-- Qwen3-VL-Reranker-2B 多模态重排
-模型下载：modelscope、huggingface_hub
-图像处理：Pillow、transformers、qwen-vl-utils
+- React 19 + TypeScript 4.9
+- Create React App 5 (react-scripts)
+- @testing-library/react (单元测试)
 
-### 业务数据库
-SQLite（开发）/ MySQL（生产可选）
+### 后端
 
-## 项目完整结构
+- FastAPI 0.141 + Uvicorn（热重载）
+- SQLAlchemy 2.0（ORM + 原生 SQL 混用）
+- ChromaDB 1.5（向量存储与 ANN 检索）
+- sentence-transformers 5.7（模型加载）
+- Selenium（海报自动下载）
+
+### AI 模型
+
+- **Embedding**：Qwen3-VL-Embedding-2B（文本→向量）
+- **Reranker**：Qwen3-VL-Reranker-2B（候选集→相关性打分）
+- 模型文件位于 `models/` 目录下
+
+### 数据库
+
+- SQLite：电影元数据、标签、电影-标签关联
+- ChromaDB：电影文本向量（1248 chunks）
+
+## 项目结构
+
 ```
 .
-├── movie-frontend/                # Vue3前端
+├── backend/                        # 后端项目
+│   ├── common/                     # 公共常量与工具
+│   ├── config/                     # 配置管理
+│   │   ├── chat_model.py           # OpenAI 兼容 API 配置
+│   │   ├── chroma.py               # ChromaDB 客户端
+│   │   ├── embedding_model.py      # Embedding 模型单例
+│   │   ├── reranker_model.py       # Reranker 模型单例
+│   │   ├── sqlite.py               # SQLite 会话工厂
+│   │   └── logger.py               # 日志配置
+│   ├── schemas/                    # SQLAlchemy ORM 模型
+│   │   ├── movie.py                # Movie 表
+│   │   ├── tag.py                  # Tag 表
+│   │   └── movie_tag.py            # MovieTag 关联表
+│   ├── vo/                         # 视图对象（Pydantic）
+│   │   ├── movies.py               # Movies VO（API 响应）
+│   │   └── tags.py                 # Tags VO
+│   ├── service/                    # 业务逻辑层
+│   │   ├── get_movie.py            # 电影查询（分页/详情）
+│   │   ├── hybrid_recall.py        # 混合召回（中文关键词→Tag硬过滤）
+│   │   └── recommend.py            # 推荐核心（三层流水线）
+│   ├── script/                     # 数据脚本
+│   │   ├── import_csv_to_db.py     # CSV→SQLite 导入 + 海报下载
+│   │   └── movie_to_chroma.py      # SQLite→ChromaDB 向量入库
+│   ├── web/                        # Web 层
+│   │   ├── web_app.py              # FastAPI 应用（CORS + 静态文件）
+│   │   └── routers/                # 路由
+│   │       ├── movies.py           # 电影列表/详情 API
+│   │       └── recommend.py        # 推荐API
+│   ├── utils/                     # 工具函数
+│   ├── application.yml             # 配置文件（端口/模型/DB路径）
+│   └── main.py                     # 启动入口
+├── forentend/                      # 前端项目
 │   ├── src/
-│   │   ├── components/            # 海报上传、预览组件
-│   │   ├── pages/
-│   │   │   ├── SearchText.vue     # 文本检索页
-│   │   │   ├── SearchImage.vue    # 图片海报检索页
-│   │   │   ├── Recommend.vue       # 混合推荐结果页
-│   │   ├── services/             # API请求封装
-│   │   ├── App.vue
-│   │   ├── main.js
-│   │   └── router.js
-│   ├── package.json
-│   └── vite.config.js
-├── movie_recommendation_system/   # Django后端
-│   ├── common/                    # 通用工具包（V2新增）
-│   │   ├── Common.py              # 模型下载、权重校验、推理测试
-│   │   ├── chroma_client.py       # Chroma向量库封装（替代Milvus）
-│   │   └── multimodal_recommend.py # 两阶段推荐核心逻辑
-│   ├── movie/                     # 电影业务应用
-│   │   ├── migrations/
-│   │   ├── models.py              # 电影、用户评分模型
-│   │   ├── recommender.py         # 混合推荐融合（语义+协同过滤）
-│   │   ├── vector_import.py       # 批量电影图文写入Chroma
-│   │   ├── update_poster_urls.py  # IMDB海报同步脚本
-│   │   ├── urls.py
-│   │   └── views.py               # 多模态检索接口
-│   ├── movie_recommendation_system/
-│   │   ├── settings.py
-│   │   ├── .env                   # 环境配置（模型路径、chroma存储路径）
-│   │   ├── urls.py
-│   │   └── wsgi.py
-│   └── manage.py
-├── models/                        # 自动下载存放2B多模态模型
+│   │   ├── App.tsx                 # 主页面（列表 + 搜索 + 详情弹窗）
+│   │   ├── App.css                 # 暗色主题样式
+│   │   ├── api.ts                  # API 调用封装
+│   │   ├── types.ts                # TypeScript 类型定义
+│   │   └── index.tsx               # 入口文件
+│   └── package.json
+├── models/                         # AI 模型文件
 │   ├── Qwen3-VL-Embedding-2B/
 │   └── Qwen3-VL-Reranker-2B/
-├── chroma_db/                      # Chroma向量持久化文件夹（自动生成）
-├── data/                           # 电影数据集、本地缓存海报图片
-├── requirements.txt
-├── .gitignore
-└── README.md
+├── database/                       # 数据目录（运行时生成）
+│   ├── movie_recommendation.db      # SQLite 数据库
+│   └── posters/                    # 本地海报图片
+├── chroma_db/                      # ChromaDB 向量库（运行时生成）
+├── environment.yaml                # Conda 环境文件
+└── README.md                       # 本文件（V2.0）
 ```
 
-## 环境安装部署
-### 前置条件
-1. Python >=3.10，推荐8G显存NVIDIA显卡；6G显存可开启4bit量化，可支持仅CPU运行
-2. Node.js >=18（前端打包运行）
-3. **无需Docker、无需额外数据库服务**
+## 安装步骤
 
-### 1. 克隆项目
+### 1. 克隆仓库
+
 ```bash
 git clone git@github.com:wuyi512/movie_recommendation_system.git
 cd movie_recommendation_system
 ```
 
-### 2. 后端虚拟环境 & 依赖安装
-```bash
-# Windows
-python -m venv venv
-venv\Scripts\activate
+### 2. 创建 Conda 环境
 
-# Linux/Mac
-python3 -m venv venv
-source venv/bin/activate
-```
-安装全部依赖：
 ```bash
-pip install -r requirements.txt
-```
-requirements.txt核心新增包：
-```
-torch>=2.4.0
-transformers>=4.57.0
-modelscope
-huggingface_hub
-chromadb>=0.5.0
-pillow
-qwen-vl-utils
-numpy
-pandas
-djangorestframework
+# 从 environment.yaml 创建环境（已包含所有后端依赖）
+conda env create -f environment.yaml
+
+# 激活环境
+conda activate movie-rec
 ```
 
-### 3. 前端依赖安装
+> 环境名称为 `movie-rec`，Python 3.11，已包含 FastAPI、ChromaDB、sentence-transformers、Selenium 等全部后端依赖。
+
+### 3. 下载 AI 模型
+
+项目使用 Qwen3-VL 系列模型，需将模型文件放在 `models/` 目录下：
+
+```
+models/
+├── Qwen3-VL-Embedding-2B/    # 文本嵌入模型
+└── Qwen3-VL-Reranker-2B/     # 重排序模型
+```
+
+模型来源：
+
+- [Qwen3-VL-Embedding-2B](https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B)
+- [Qwen3-VL-Reranker-2B](https://huggingface.co/Qwen/Qwen3-VL-Reranker-2B)
+
+### 4. 安装前端依赖
+
 ```bash
-cd movie-frontend
+cd forentend
 npm install
+cd ..
 ```
 
-### 4. 环境配置 .env
-路径：`movie_recommendation_system/.env`
-```env
-# Chroma向量库本地存储目录
-CHROMA_PERSIST_PATH=../chroma_db
-CHROMA_COLLECTION_NAME=movie_multimodal
+### 5. 配置文件
 
-# 模型根目录
-MODELS_PATH=../models
+后端配置位于 [backend/application.yml](backend/application.yml)：
 
-# 可选第三方接口
-OPENAI_API_KEY=
-API_URL=
+```yaml
+server:
+  port: 8080
+  host: 0.0.0.0
+
+ai:
+  rerank:
+    model: Qwen3-VL-Reranker-2B
+  embedding:
+    model: Qwen3-VL-Embedding-2B
+
+db:
+  sqlite:
+    path: movie_recommendation.db
+  chroma:
+    path: chroma_db
+    collection: movie_collection
 ```
 
-### 5. 初始化业务数据库
+### 6. 初始化数据
+
+首次运行时，启动后端会自动执行数据导入：
+
 ```bash
-python manage.py migrate
-# 可选创建后台管理员
-python manage.py createsuperuser
+cd backend
+python main.py
 ```
 
-### 6. 自动下载并校验2B多模态模型
-运行通用工具脚本，自动检测模型缺失、自动从魔搭下载、自动测试推理可用性：
+启动流程：
+
+1. 从 CSV 导入 950 部电影到 SQLite（含标签切割、海报下载）
+2. 将电影文本编码后写入 ChromaDB（1248 chunks）
+3. 加载 AI 模型
+4. 启动 FastAPI 服务（端口 8080，热重载）
+
+> 首次运行耗时较长（海报下载 + 向量编码），后续启动会跳过已导入的数据。
+
+## 使用方法
+
+### 1. 启动后端
+
 ```bash
-python common/Common.py
+cd backend
+python main.py
 ```
-执行后输出向量维度、reranker打分，代表模型加载正常。
 
-### 7. 批量生成电影图文向量存入Chroma
-读取data数据集，自动生成图文向量持久化到本地chroma_db文件夹：
+后端服务运行在 `http://localhost:8080`
+
+### 2. 启动前端
+
 ```bash
-python movie/vector_import.py
-```
-仅950条电影，执行速度极快。
-
-## 项目启动
-### 1. 启动Django后端
-```bash
-python manage.py runserver
-# 后端地址：http://127.0.0.1:8000
+cd forentend
+npm start
 ```
 
-### 2. 启动前端开发服务
-```bash
-cd movie-frontend
-npm run dev
-# 前端访问：http://localhost:5173
+前端服务运行在 `http://localhost:3000`
+
+### 3. 访问系统
+
+浏览器打开 `http://localhost:3000`，即可使用电影推荐系统。
+
+## 核心功能说明
+
+### 三层混合召回推荐
+
+推荐系统采用三层流水线架构，兼顾精确性与召回率：
+
+```mermaid
+flowchart TD
+    A[用户输入<br/>如：科幻] --> B[Step 1: 中文关键词解析<br/>词表子串匹配<br/>↓<br/>强标签 Sci-Fi<br/>权重 ≥ 0.8]
+
+    B --> C[Step 2a: Tag 硬过滤<br/>SQL 精确匹配标签<br/>召回约 20 部]
+    B --> D[Step 2b: 向量召回<br/>ChromaDB ANN 检索<br/>召回约 20 部]
+
+    C --> E[Step 3: 合并去重<br/>tag_hits + vector_hits<br/>tag 命中优先排前]
+    D --> E
+
+    E --> F[Step 4: Reranker 重排序<br/>Qwen3-VL-Reranker-2B 打分<br/>按相关性降序取 Top-N]
 ```
 
-## V2.0 推荐完整流程（Chroma版）
-1. **粗召回（Chroma本地向量检索）**
-用户输入文本 / 上传海报图片 → Qwen3-VL-Embedding-2B生成2048维向量 → Chroma本地库余弦相似度检索Top50候选电影
-2. **精排（多模态Reranker）**
-将用户查询与50条候选电影图文配对送入Qwen3-VL-Reranker-2B，输出相关性分数重新排序，过滤低匹配影片
-3. **混合加权推荐**
-精排语义分数 × 0.7 + 用户协同过滤匹配分数 × 0.3，输出最终个性化推荐列表
+**设计思路：**
 
-## 后端API接口清单
-| 接口                    | 请求方式 | 功能                                    |
-| ----------------------- | -------- | --------------------------------------- |
-| `/api/movies/`          | GET      | 分页获取全部电影                        |
-| `/api/recommend/text/`  | POST     | 文本描述检索电影                        |
-| `/api/recommend/image/` | POST     | 上传海报图片检索相似电影                |
-| `/api/recommend/mix/`   | POST     | 文字+海报图文联合检索                   |
-| `/api/recommend/user/`  | GET      | 当前用户混合个性化推荐（语义+协同过滤） |
-| `/api/user/login/`      | POST     | 用户登录                                |
-| `/api/user/register/`   | POST     | 用户注册                                |
+- **Step 2a（Tag 硬过滤）** 保证「不要错」——SQL 精确匹配标签，100% 语义命中
+- **Step 2b（向量召回）** 保证「不要漏」——embedding 语义近邻，覆盖 tag 未覆盖的冷门片
+- **Step 4（Reranker）** 保证「顺序对」——对全部候选项重新打分，把最相关的排到最前
 
-## 配套运维脚本
-1. `common/Common.py`：模型自动下载、分片校验、推理测试
-2. `common/chroma_client.py`：Chroma增删查改、向量检索、集合管理封装
-3. `movie/vector_import.py`：批量/增量写入电影图文向量到Chroma
-4. `movie/update_poster_urls.py`：拉取IMDb海报并缓存本地
+### 中文关键词映射
 
-## 数据集来源
-IMDB Top 1000 Movies Dataset
-海报素材来自IMDb公开图片接口，自动缓存至本地data文件夹
+[hybrid_recall.py](backend/service/hybrid_recall.py) 内置约 170 条中文→英文标签映射词表：
+
+```python
+(["科幻", "未来科技", "赛博朋克", "机器人", "太空"], "Sci-Fi", 1.0),
+(["太空歌剧", "星际", "银河帝国"], "Space Sci-Fi", 1.0),
+(["人工智能", "AI", "机器人觉醒"], "Artificial Intelligence", 1.0),
+# ... 约 170 条
+```
+
+用户输入中文关键词后，通过子串匹配映射到英文标签，再对权重 ≥ 0.8 的强标签做 SQL 硬过滤。
+
+### 标签切割策略
+
+CSV 数据中标签字段按 `逗号+空格`（`", "`）分割，单个标签内部的逗号替换为连字符 `-`：
+
+```python
+# "Sci-Fi, Coming-of-Age, Hand-Drawn Animation"
+# → ["Sci-Fi", "Coming-of-Age", "Hand-Drawn Animation"]
+```
+
+这避免了 "Sci-Fi" 被错误切割为 "Sci" 和 "Fi" 的问题。
+
+### 海报下载
+
+使用 Selenium 无头浏览器从 IMDb 自动下载海报到 `database/posters/` 目录：
+
+- 反检测策略（自定义 User-Agent、禁用自动化标志）
+- 超时重试 + 浏览器重启
+- 文件名格式：`{编号}_{电影标题}.jpg`
+
+### API 接口
+
+| 方法 | 路径                                              | 说明                           |
+| ---- | ------------------------------------------------- | ------------------------------ |
+| GET  | `/api/movies/list?page=1&page_size=12`            | 电影列表分页                   |
+| GET  | `/api/movies/{movie_id}`                          | 电影详情（含标签、简介、影评） |
+| GET  | `/api/recommend/keywords?query=科幻&n_results=10` | 关键词推荐                     |
+| GET  | `/posters/{filename}`                             | 海报图片静态资源               |
+
+### 响应数据结构
+
+```json
+{
+  "id": 939,
+  "title": "Dune: Part Two",
+  "director": "Denis Villeneuve",
+  "actor": "Timothée Chalamet, Zendaya, Rebecca Ferguson",
+  "img_path": "posters/0939_Dune Part Two.jpg",
+  "tags": [
+    { "id": 4, "name": "Drama" },
+    { "id": 22, "name": "Sci-Fi" },
+    { "id": 23, "name": "Sci-Fi Epic" }
+  ],
+  "description": "As Hollywood's Golden Age is winding down...",
+  "summary": "Lauded for its intense action and impressive stunts..."
+}
+```
 
 ## 注意事项
-1. **模型磁盘占用（双2B轻量化）**
-Qwen3-VL-Embedding-2B ≈4GB；Qwen3-VL-Reranker-2B≈4GB
-磁盘预留≥10GB空间即可。
-2. **硬件适配**
-- 推荐：8G显存显卡，双模型同时加载流畅
-- 6G显存：开启4bit量化加载模型
-- 无GPU：CPU运行，速度偏慢，仅用于测试
-3. Chroma为本地文件存储，无需启动任何服务，程序运行自动读取`chroma_db`文件夹，关闭程序向量永久保存。
-4. 禁止手动删除`chroma_db`文件夹，删除后向量全部丢失，需重新执行`vector_import.py`生成。
-5. Qwen3-VL-Reranker-2B是多模态专用模型，**不能使用sentence_transformers.CrossEncoder加载**，项目内置专用推理封装。
-6. 数据量仅950条，Chroma性能完全足够，查询毫秒级返回结果，无性能瓶颈。
-7. 新增电影只需执行增量向量脚本，无需重建全部向量集合。
 
-## V1.0 迁移升级指南
-1. 安装新增依赖：`pip install chromadb torch transformers modelscope pillow qwen-vl-utils`
-2. 删除旧MiniLM模型文件夹，新建`models`目录，运行`python common/Common.py`自动下载两套2B多模态模型
-3. 无需安装/启动Milvus、Docker，直接使用本地chroma_db文件夹存储向量
-4. 执行`python movie/vector_import.py`批量生成电影向量库
-5. 前端执行`npm install`，新增图片检索页面
-6. 原有登录、电影列表、协同过滤功能完全兼容
-7. 内置降级逻辑：Chroma读取失败时自动切换V1.0内存向量简易推荐
+- 确保 `models/` 目录下有完整的 Qwen3-VL 模型文件，否则推荐系统无法启动
+- 首次运行需联网（下载海报 + 可能下载模型权重）
+- ChromaDB 向量库位于 `chroma_db/`，删除后重启会自动重建
+- SQLite 数据库位于 `database/movie_recommendation.db`
+- 前端默认连接 `http://localhost:8080`，后端 CORS 已允许 `localhost:3000`
+- 后端日志级别可在 `application.yml` 中调整（DEBUG/INFO/WARNING/ERROR）
+
+## 数据集来源
+
+- [IMDB Top 950 Movies Dataset (2025)](https://www.kaggle.com/datasets/vedikagupta0/imdb-top-950-movies-dataset-2025)
+
+## 环境依赖
+
+完整依赖见 [environment.yaml](environment.yaml)，核心依赖：
+
+| 包                    | 版本         | 用途         |
+| --------------------- | ------------ | ------------ |
+| fastapi               | 0.141.1      | Web 框架     |
+| uvicorn               | 0.52.1       | ASGI 服务器  |
+| sqlalchemy            | 2.0.51       | ORM          |
+| chromadb              | 1.5.9        | 向量数据库   |
+| sentence-transformers | 5.7.0        | 模型加载     |
+| torch                 | 2.13.0+cu132 | 深度学习后端 |
+| transformers          | 5.14.1       | 模型推理     |
+| selenium              | —            | 海报下载     |
+| pydantic              | 2.13.4       | 数据校验     |
+| python                | 3.11.15      | 运行时       |
