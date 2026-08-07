@@ -3,12 +3,41 @@
 # 提供电影详情查询、批量查询和分页查询功能
 # =============================================================================
 
+import re
+
 from sqlalchemy import select
 
 from common import *
 from config import SessionLocal, logger
 from schemas import MovieTag, Movie, Tag
 from vo import Movies, Tags
+
+
+def _strip_csv_quotes(s: str | None) -> str | None:
+    """去掉 CSV 导入时被套在字段外层的整串双引号"""
+    if not s:
+        return None
+    s2 = s.strip()
+    if len(s2) >= 2 and s2[0] == '"' and s2[-1] == '"':
+        s2 = s2[1:-1]
+    # 去掉收尾转义双引号残留
+    return s2.strip()
+
+
+def _clean_summary(summary: str | None) -> str | None:
+    """清洗 summary 字段：剥掉 Reviewers say '片名' is ... 这类固定开头套话"""
+    s = _strip_csv_quotes(summary)
+    if not s:
+        return None
+    # Reviewers say 'Titanic' is / Reviewers say "Titanic" is
+    pattern = r"^\s*Reviewers\s+say\s+['\"](.*?)['\"]\s+is\s+"
+    s2, n = re.subn(pattern, "", s, count=1, flags=re.IGNORECASE)
+    if n > 0:
+        # 首字母小写 → 大写，保持一句话的首字母大写（只有非空才改）
+        if s2 and s2[0].islower():
+            s2 = s2[0].upper() + s2[1:]
+    return s2.strip()
+
 
 def movie_to_movies(movie: Movie, tags: list[Tag] | None) -> Movies:
     """将 ORM 模型 Movie 转换为 VO 对象 Movies
@@ -23,6 +52,8 @@ def movie_to_movies(movie: Movie, tags: list[Tag] | None) -> Movies:
         actor=movie.stars,              # stars 字段映射为 actor（主演）
         img_path=movie.poster_local_path,  # 海报本地路径映射为 img_path
         tags=tag_to_tags(tags),
+        description=_strip_csv_quotes(movie.description),
+        summary=_clean_summary(movie.summary),
         )
 
 def tag_to_tags(tag: list[Tag] | None) -> list[Tags] | None:

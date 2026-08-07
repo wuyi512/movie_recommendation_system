@@ -11,3 +11,5 @@ class Movies(BaseModel):
     actor: str
     img_path: Optional[str]
     tags: Optional[list[Tags]] = []
+    description: Optional[str] = None
+    summary: Optional[str] = None
