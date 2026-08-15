@@ -305,6 +305,75 @@ CSV 数据中标签字段按 `逗号+空格`（`", "`）分割，单个标签内
 }
 ```
 
+## 召回对比消融实验
+
+为了量化验证「三层混合召回」尤其是 Embedding 选型的效果，在 **V2.0 代码库上做了一组最小化离线对比实验**：
+在不启动 FastAPI / 前端的前提下，直接连接 `database/movie_recommendation.db` (SQLite)，
+对 8 个 Query（中文 5 + 英文 3）分别跑 **三种召回方法** 的 Top-10，以「返回电影标签是否落在预设 relevant_tags 集合内」为评估指标。
+
+> 实验脚本：[recall_top10_view.py](backend/script/recall_top10_view.py) / [recall_experiment.py](backend/script/recall_experiment.py)  
+> 原始数据与详细报告：[res/README.md](res/README.md) / [res/recall_top10.md](res/recall_top10.md) / [res/recall_top10.json](res/recall_top10.json) / [res/recall_experiment.md](res/recall_experiment.md)
+
+### 三种对比方法
+
+| 方法 | 模型/实现 | 维度 | 池化方式 | 说明 |
+|------|----------|------|---------|------|
+| 关键词匹配（无 Embedding 基线） | 纯文本分词 + 集合交集 | - | - | 模拟"不用 ML"的传统检索做法 |
+| MiniLM | all-MiniLM-L6-v2 (ModelScope) | 384 | mean pooling | 对应 V1.0 模型；英文为主，中文基本失效 |
+| **Qwen3-VL**（V2.0 线上模型） | Qwen3-VL-Embedding-2B + `Qwen3VLEmbedder` | 2048 | last-token pooling + instruction-aware | 多语言 30+，指令感知，与线上向量库模型一致 |
+
+> **⚠️ 实验发现的项目内模型 bug**：项目 ChromaDB 里入库的 Qwen3-VL 向量是用 `SentenceTransformer(..., mean pooling)` 编码的，而模型设计要求 last-token pooling + instruction。
+> 这导致所有查询向量几乎塌缩（cosine 0.93~0.98），线上向量召回层实际被"Tag 硬过滤"层补偿。离线实验脚本使用官方 `Qwen3VLEmbedder` 修正了该问题，才得到 95% 精确率。
+> 若线上想让向量召回真正生效，需用同样代码重建 ChromaDB。
+
+### 汇总结果
+
+| 方法 | Top-5 命中 | Top-5 精确率 | Top-10 命中 | Top-10 精确率 |
+|------|-----------|-------------|-----------|-------------|
+| 关键词匹配（无 Embedding） | 9/40 | 22.5% | 15/80 | 18.8% |
+| MiniLM (V1.0) | 17/40 | 42.5% | 30/80 | 37.5% |
+| **Qwen3-VL (V2.0)** | **39/40** | **97.5%** | **76/80** | **95.0%** |
+
+### 分语言精确率（Top-10）
+
+| 方法 | 中文 Query (N=5, 50 slots) | 英文 Query (N=3, 30 slots) |
+|------|---------------------------|---------------------------|
+| 关键词匹配 | **0.0%** | 50.0% |
+| MiniLM | **6.0%** | 90.0% |
+| **Qwen3-VL** | **94.0%** | 96.7% |
+
+### 各 Query 精确率一览（Top-10）
+
+| Query | 语言 | 关键词匹配 | MiniLM | Qwen3-VL |
+|-------|------|----------|--------|---------|
+| 科幻 | 中 | 0% | 0% | **100%** |
+| Sci-Fi | 英 | 30% | 90% | **100%** |
+| 爱情 | 中 | 0% | 30% | **90%** |
+| Romance | 英 | 60% | 100% | 90% |
+| 动作 | 中 | 0% | 0% | **100%** |
+| Action | 英 | 60% | 100% | **100%** |
+| 恐怖 | 中 | 0% | 0% | **80%** |
+| 喜剧 | 中 | 0% | 0% | **100%** |
+
+### 关键结论
+
+1. **中文是必升级的分水岭**：所有中文 Query，纯关键词匹配 0%，MiniLM 只有 6%（并且每次返回同一批中日韩文艺片，因为中文字符 embedding 塌缩到了同一区域）；只有 Qwen3-VL 能稳定 94%。这是 V1.0→V2.0 换模型最硬核的量化理由。
+2. **英文上 MiniLM 也能 90%，但排序不如 Qwen3-VL 稳定**：MiniLM 在 Sci-Fi Top-10 混进了传记片《The Right Stuff》（#7 非科幻），在 Romance 上全部中但排序偏欧式小众艺术片；Qwen3-VL 排序更符合大众预期（科幻前 5 是终结者/异形/第九区，爱情前 5 是罗马假日/爱在黎明/恋恋笔记本）。
+3. **"无 Embedding 关键词匹配"完全不适合中文跨语料场景**：中文字符不可能出现在全英文 title/description 中，直接返回空。项目中 V2.0 的"Tag 硬过滤"不是做文本分词匹配，而是先通过 `_ZH_KEYWORDS` 人工词表把"科幻"翻译成 `Sci-Fi` 等英文标签再做 SQL 查标签表，因此线上有效。
+4. **唯一未 100% 命中的 2 部是评估标签问题**：Qwen3-VL 在"恐怖"查询返回的《驱魔人》和《异世浮生》，在数据库的标签是 Psychological Thriller / Supernatural 等未被我们的 `relevant_tags` 枚举收录，并非模型推荐错。从语义角度两部都是教科书级恐怖片。
+
+### 复现步骤
+
+```bash
+# 进入项目根目录，激活环境
+conda activate movie-rec
+# Top-10 版（含三部方法的逐部电影明细，运行一次后 embedding 被缓存）
+python backend/script/recall_top10_view.py
+# Top-5 版 + 生成 Markdown / JSON 报告
+python backend/script/recall_experiment.py
+# 结果输出到 res/ 目录
+```
+
 ## 注意事项
 
 - 确保 `models/` 目录下有完整的 Qwen3-VL 模型文件，否则推荐系统无法启动

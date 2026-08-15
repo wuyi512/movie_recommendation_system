@@ -1,0 +1,529 @@
+{
+  "summary": {
+    "method": [
+      "keyword",
+      "minilm",
+      "qwen3vl"
+    ],
+    "avg_precision": [
+      0.22500000000000003,
+      0.425,
+      0.975
+    ],
+    "total_hits": [
+      9,
+      17,
+      39
+    ],
+    "total_possible": 40,
+    "num_queries": 8,
+    "top_k": 5,
+    "cn_avg_precision": [
+      0.0,
+      0.08,
+      0.96
+    ],
+    "en_avg_precision": [
+      0.6000000000000001,
+      1.0,
+      1.0
+    ]
+  },
+  "details": [
+    {
+      "query": "科幻",
+      "label": "科幻(中文)",
+      "relevant_tags": [
+        "Alien Invasion",
+        "Artificial Intelligence",
+        "Cyberpunk",
+        "Dystopian Sci-Fi",
+        "Mecha",
+        "Sci-Fi",
+        "Sci-Fi Epic",
+        "Space Sci-Fi",
+        "Steampunk",
+        "Time Travel"
+      ],
+      "keyword": {
+        "hits": 0,
+        "precision": 0.0,
+        "movie_ids": [],
+        "movie_titles": []
+      },
+      "minilm": {
+        "hits": 0,
+        "precision": 0.0,
+        "movie_ids": [
+          588,
+          479,
+          915,
+          712,
+          598
+        ],
+        "movie_titles": [
+          "The Tale of The Princess Kaguya",
+          "3-Iron",
+          "Your Name.",
+          "Yi Yi",
+          "Nobody Knows"
+        ]
+      },
+      "qwen3vl": {
+        "hits": 5,
+        "precision": 1.0,
+        "movie_ids": [
+          670,
+          937,
+          397,
+          276,
+          412
+        ],
+        "movie_titles": [
+          "The Terminator",
+          "Alien",
+          "Edge of Tomorrow",
+          "Brazil",
+          "District 9"
+        ]
+      }
+    },
+    {
+      "query": "Sci-Fi",
+      "label": "Sci-Fi(英文)",
+      "relevant_tags": [
+        "Alien Invasion",
+        "Artificial Intelligence",
+        "Cyberpunk",
+        "Dystopian Sci-Fi",
+        "Mecha",
+        "Sci-Fi",
+        "Sci-Fi Epic",
+        "Space Sci-Fi",
+        "Steampunk",
+        "Time Travel"
+      ],
+      "keyword": {
+        "hits": 2,
+        "precision": 0.4,
+        "movie_ids": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "movie_titles": [
+          "Once Upon a Time... in Hollywood",
+          "Mission: Impossible - Dead Reckoning Part One",
+          "John Wick: Chapter 4",
+          "Watchmen",
+          "The Fifth Element"
+        ]
+      },
+      "minilm": {
+        "hits": 5,
+        "precision": 1.0,
+        "movie_ids": [
+          875,
+          432,
+          387,
+          74,
+          404
+        ],
+        "movie_titles": [
+          "2001: A Space Odyssey",
+          "Solaris",
+          "Arrival",
+          "Ex Machina",
+          "E.T. the Extra-Terrestrial"
+        ]
+      },
+      "qwen3vl": {
+        "hits": 5,
+        "precision": 1.0,
+        "movie_ids": [
+          937,
+          397,
+          670,
+          875,
+          276
+        ],
+        "movie_titles": [
+          "Alien",
+          "Edge of Tomorrow",
+          "The Terminator",
+          "2001: A Space Odyssey",
+          "Brazil"
+        ]
+      }
+    },
+    {
+      "query": "爱情",
+      "label": "爱情(中文)",
+      "relevant_tags": [
+        "Dark Romance",
+        "Feel-Good Romance",
+        "Holiday Romance",
+        "Romance",
+        "Romantic Comedy",
+        "Romantic Epic",
+        "Steamy Romance",
+        "Teen Romance",
+        "Tragic Romance"
+      ],
+      "keyword": {
+        "hits": 0,
+        "precision": 0.0,
+        "movie_ids": [],
+        "movie_titles": []
+      },
+      "minilm": {
+        "hits": 2,
+        "precision": 0.4,
+        "movie_ids": [
+          588,
+          479,
+          915,
+          712,
+          598
+        ],
+        "movie_titles": [
+          "The Tale of The Princess Kaguya",
+          "3-Iron",
+          "Your Name.",
+          "Yi Yi",
+          "Nobody Knows"
+        ]
+      },
+      "qwen3vl": {
+        "hits": 5,
+        "precision": 1.0,
+        "movie_ids": [
+          219,
+          867,
+          750,
+          617,
+          676
+        ],
+        "movie_titles": [
+          "The Notebook",
+          "Eternal Sunshine of the Spotless Mind",
+          "Barfi!",
+          "Dilwale Dulhania Le Jayenge",
+          "In the Mood for Love"
+        ]
+      }
+    },
+    {
+      "query": "Romance",
+      "label": "Romance(英文)",
+      "relevant_tags": [
+        "Dark Romance",
+        "Feel-Good Romance",
+        "Holiday Romance",
+        "Romance",
+        "Romantic Comedy",
+        "Romantic Epic",
+        "Steamy Romance",
+        "Teen Romance",
+        "Tragic Romance"
+      ],
+      "keyword": {
+        "hits": 4,
+        "precision": 0.8,
+        "movie_ids": [
+          219,
+          315,
+          321,
+          400,
+          616
+        ],
+        "movie_titles": [
+          "The Notebook",
+          "Charade",
+          "Cabaret",
+          "True Romance",
+          "Sweet Smell of Success"
+        ]
+      },
+      "minilm": {
+        "hits": 5,
+        "precision": 1.0,
+        "movie_ids": [
+          676,
+          362,
+          464,
+          900,
+          696
+        ],
+        "movie_titles": [
+          "In the Mood for Love",
+          "Head-On",
+          "Talk to Her",
+          "Premam",
+          "Before Sunset"
+        ]
+      },
+      "qwen3vl": {
+        "hits": 5,
+        "precision": 1.0,
+        "movie_ids": [
+          565,
+          673,
+          219,
+          617,
+          400
+        ],
+        "movie_titles": [
+          "Roman Holiday",
+          "Before Sunrise",
+          "The Notebook",
+          "Dilwale Dulhania Le Jayenge",
+          "True Romance"
+        ]
+      }
+    },
+    {
+      "query": "动作",
+      "label": "动作(中文)",
+      "relevant_tags": [
+        "Action",
+        "Action Epic",
+        "Car Action",
+        "Kung Fu",
+        "Martial Arts",
+        "Wuxia"
+      ],
+      "keyword": {
+        "hits": 0,
+        "precision": 0.0,
+        "movie_ids": [],
+        "movie_titles": []
+      },
+      "minilm": {
+        "hits": 0,
+        "precision": 0.0,
+        "movie_ids": [
+          588,
+          479,
+          915,
+          712,
+          598
+        ],
+        "movie_titles": [
+          "The Tale of The Princess Kaguya",
+          "3-Iron",
+          "Your Name.",
+          "Yi Yi",
+          "Nobody Knows"
+        ]
+      },
+      "qwen3vl": {
+        "hits": 5,
+        "precision": 1.0,
+        "movie_ids": [
+          795,
+          227,
+          111,
+          837,
+          805
+        ],
+        "movie_titles": [
+          "Kill Bill: Vol. 1",
+          "Drive",
+          "First Blood",
+          "Yojimbo",
+          "Die Hard"
+        ]
+      }
+    },
+    {
+      "query": "Action",
+      "label": "Action(英文)",
+      "relevant_tags": [
+        "Action",
+        "Action Epic",
+        "Car Action",
+        "Kung Fu",
+        "Martial Arts",
+        "Wuxia"
+      ],
+      "keyword": {
+        "hits": 3,
+        "precision": 0.6,
+        "movie_ids": [
+          199,
+          227,
+          519,
+          797,
+          873
+        ],
+        "movie_titles": [
+          "Key Largo",
+          "Drive",
+          "The Incredibles",
+          "Taxi Driver",
+          "Toy Story"
+        ]
+      },
+      "minilm": {
+        "hits": 5,
+        "precision": 1.0,
+        "movie_ids": [
+          898,
+          854,
+          3,
+          847,
+          227
+        ],
+        "movie_titles": [
+          "Vikram",
+          "Uri: The Surgical Strike",
+          "John Wick: Chapter 4",
+          "Kantara",
+          "Drive"
+        ]
+      },
+      "qwen3vl": {
+        "hits": 5,
+        "precision": 1.0,
+        "movie_ids": [
+          227,
+          805,
+          795,
+          111,
+          58
+        ],
+        "movie_titles": [
+          "Drive",
+          "Die Hard",
+          "Kill Bill: Vol. 1",
+          "First Blood",
+          "Mission: Impossible - Fallout"
+        ]
+      }
+    },
+    {
+      "query": "恐怖",
+      "label": "恐怖(中文)",
+      "relevant_tags": [
+        "B-Horror",
+        "Body Horror",
+        "Folk Horror",
+        "Horror",
+        "Monster Horror",
+        "Psychological Horror",
+        "Slasher Horror",
+        "Splatter Horror",
+        "Supernatural Horror",
+        "Vampire Horror",
+        "Witch Horror",
+        "Zombie Horror"
+      ],
+      "keyword": {
+        "hits": 0,
+        "precision": 0.0,
+        "movie_ids": [],
+        "movie_titles": []
+      },
+      "minilm": {
+        "hits": 0,
+        "precision": 0.0,
+        "movie_ids": [
+          588,
+          479,
+          915,
+          712,
+          598
+        ],
+        "movie_titles": [
+          "The Tale of The Princess Kaguya",
+          "3-Iron",
+          "Your Name.",
+          "Yi Yi",
+          "Nobody Knows"
+        ]
+      },
+      "qwen3vl": {
+        "hits": 4,
+        "precision": 0.8,
+        "movie_ids": [
+          73,
+          189,
+          7,
+          548,
+          674
+        ],
+        "movie_titles": [
+          "Halloween",
+          "Wait Until Dark",
+          "The Others",
+          "Rosemary's Baby",
+          "The Exorcist"
+        ]
+      }
+    },
+    {
+      "query": "喜剧",
+      "label": "喜剧(中文)",
+      "relevant_tags": [
+        "Buddy Comedy",
+        "Comedy",
+        "Dark Comedy",
+        "Farce",
+        "High-Concept Comedy",
+        "Parody",
+        "Quirky Comedy",
+        "Raunchy Comedy",
+        "Romantic Comedy",
+        "Screwball Comedy",
+        "Sketch Comedy",
+        "Slapstick",
+        "Teen Comedy"
+      ],
+      "keyword": {
+        "hits": 0,
+        "precision": 0.0,
+        "movie_ids": [],
+        "movie_titles": []
+      },
+      "minilm": {
+        "hits": 0,
+        "precision": 0.0,
+        "movie_ids": [
+          588,
+          479,
+          915,
+          712,
+          598
+        ],
+        "movie_titles": [
+          "The Tale of The Princess Kaguya",
+          "3-Iron",
+          "Your Name.",
+          "Yi Yi",
+          "Nobody Knows"
+        ]
+      },
+      "qwen3vl": {
+        "hits": 5,
+        "precision": 1.0,
+        "movie_ids": [
+          17,
+          57,
+          502,
+          483,
+          230
+        ],
+        "movie_titles": [
+          "Office Space",
+          "Airplane!",
+          "Sullivan's Travels",
+          "Harvey",
+          "Ferris Bueller's Day Off"
+        ]
+      }
+    }
+  ]
+}

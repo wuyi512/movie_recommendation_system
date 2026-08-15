@@ -1,0 +1,3931 @@
+[
+  {
+    "query": "科幻",
+    "label": "科幻(中文)",
+    "relevant_tags": [
+      "Alien Invasion",
+      "Artificial Intelligence",
+      "Cyberpunk",
+      "Dystopian Sci-Fi",
+      "Mecha",
+      "Sci-Fi",
+      "Sci-Fi Epic",
+      "Space Sci-Fi",
+      "Steampunk",
+      "Time Travel"
+    ],
+    "keyword": {
+      "hits": 0,
+      "precision": 0.0,
+      "items": [
+        {
+          "rank": 1,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 2,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 3,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 4,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 5,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 6,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 7,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 8,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 9,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 10,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        }
+      ]
+    },
+    "minilm": {
+      "hits": 0,
+      "precision": 0.0,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 588,
+          "title": "The Tale of The Princess Kaguya",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Coming-of-Age",
+            "Fairy Tale",
+            "Hand-Drawn Animation",
+            "Iyashikei",
+            "Period Drama",
+            "Teen Drama",
+            "Teen Fantasy",
+            "Tragedy"
+          ],
+          "score": 0.21594418585300446
+        },
+        {
+          "rank": 2,
+          "movie_id": 915,
+          "title": "Your Name.",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Drama",
+            "Fantasy",
+            "Hand-Drawn Animation",
+            "Psychological Drama",
+            "Romance",
+            "Shōjo"
+          ],
+          "score": 0.2082700878381729
+        },
+        {
+          "rank": 3,
+          "movie_id": 290,
+          "title": "Kiki's Delivery Service",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Family",
+            "Fantasy",
+            "Hand-Drawn Animation",
+            "Iyashikei"
+          ],
+          "score": 0.20614826679229736
+        },
+        {
+          "rank": 4,
+          "movie_id": 479,
+          "title": "3-Iron",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Crime",
+            "Drama",
+            "Feel-Good Romance",
+            "Romance"
+          ],
+          "score": 0.20085427165031433
+        },
+        {
+          "rank": 5,
+          "movie_id": 712,
+          "title": "Yi Yi",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama"
+          ],
+          "score": 0.2008364498615265
+        },
+        {
+          "rank": 6,
+          "movie_id": 751,
+          "title": "Farewell My Concubine",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama",
+            "Epic",
+            "Music",
+            "Period Drama",
+            "Political Drama",
+            "Romance",
+            "Romantic Epic",
+            "Tragic Romance",
+            "Workplace Drama"
+          ],
+          "score": 0.19770720601081848
+        },
+        {
+          "rank": 7,
+          "movie_id": 892,
+          "title": "Ikiru",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama",
+            "Psychological Drama",
+            "Tragedy"
+          ],
+          "score": 0.1976790577173233
+        },
+        {
+          "rank": 8,
+          "movie_id": 598,
+          "title": "Nobody Knows",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Coming-of-Age",
+            "Drama",
+            "Psychological Drama"
+          ],
+          "score": 0.196851909160614
+        },
+        {
+          "rank": 9,
+          "movie_id": 582,
+          "title": "Silenced",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Crime",
+            "Drama",
+            "Thriller",
+            "Tragedy",
+            "True Crime"
+          ],
+          "score": 0.19175267219543457
+        },
+        {
+          "rank": 10,
+          "movie_id": 769,
+          "title": "Black",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama"
+          ],
+          "score": 0.1892225742340088
+        }
+      ]
+    },
+    "qwen3vl": {
+      "hits": 10,
+      "precision": 1.0,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 670,
+          "title": "The Terminator",
+          "hit": true,
+          "matched_tags": [
+            "Artificial Intelligence",
+            "Cyberpunk",
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Time Travel"
+          ],
+          "all_tags": [
+            "Action",
+            "Adventure",
+            "Artificial Intelligence",
+            "Cyberpunk",
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Time Travel",
+            "Urban Adventure"
+          ],
+          "score": 0.546755850315094
+        },
+        {
+          "rank": 2,
+          "movie_id": 412,
+          "title": "District 9",
+          "hit": true,
+          "matched_tags": [
+            "Alien Invasion",
+            "Sci-Fi",
+            "Sci-Fi Epic"
+          ],
+          "all_tags": [
+            "Action",
+            "Alien Invasion",
+            "Political Drama",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Thriller"
+          ],
+          "score": 0.5391107797622681
+        },
+        {
+          "rank": 3,
+          "movie_id": 937,
+          "title": "Alien",
+          "hit": true,
+          "matched_tags": [
+            "Alien Invasion",
+            "Cyberpunk",
+            "Sci-Fi",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Alien Invasion",
+            "Body Horror",
+            "Cyberpunk",
+            "Horror",
+            "Monster Horror",
+            "Sci-Fi",
+            "Space Sci-Fi",
+            "Tragedy"
+          ],
+          "score": 0.5353590846061707
+        },
+        {
+          "rank": 4,
+          "movie_id": 276,
+          "title": "Brazil",
+          "hit": true,
+          "matched_tags": [
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Steampunk"
+          ],
+          "all_tags": [
+            "Dark Comedy",
+            "Drama",
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Steampunk",
+            "Thriller"
+          ],
+          "score": 0.5334569811820984
+        },
+        {
+          "rank": 5,
+          "movie_id": 5,
+          "title": "The Fifth Element",
+          "hit": true,
+          "matched_tags": [
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Action",
+            "Adventure",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "score": 0.5215668678283691
+        },
+        {
+          "rank": 6,
+          "movie_id": 398,
+          "title": "Children of Men",
+          "hit": true,
+          "matched_tags": [
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Sci-Fi Epic"
+          ],
+          "all_tags": [
+            "Drama",
+            "Dystopian Sci-Fi",
+            "Epic",
+            "Psychological Drama",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Thriller"
+          ],
+          "score": 0.5186666250228882
+        },
+        {
+          "rank": 7,
+          "movie_id": 387,
+          "title": "Arrival",
+          "hit": true,
+          "matched_tags": [
+            "Alien Invasion",
+            "Sci-Fi",
+            "Sci-Fi Epic"
+          ],
+          "all_tags": [
+            "Alien Invasion",
+            "Drama",
+            "Epic",
+            "Mystery",
+            "Psychological Drama",
+            "Sci-Fi",
+            "Sci-Fi Epic"
+          ],
+          "score": 0.51613450050354
+        },
+        {
+          "rank": 8,
+          "movie_id": 875,
+          "title": "2001: A Space Odyssey",
+          "hit": true,
+          "matched_tags": [
+            "Artificial Intelligence",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Adventure",
+            "Adventure Epic",
+            "Artificial Intelligence",
+            "Epic",
+            "Psychological Drama",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "score": 0.5160113573074341
+        },
+        {
+          "rank": 9,
+          "movie_id": 177,
+          "title": "The Day the Earth Stood Still",
+          "hit": true,
+          "matched_tags": [
+            "Alien Invasion",
+            "Sci-Fi",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Alien Invasion",
+            "Drama",
+            "Sci-Fi",
+            "Space Sci-Fi"
+          ],
+          "score": 0.5153127312660217
+        },
+        {
+          "rank": 10,
+          "movie_id": 661,
+          "title": "Blade Runner",
+          "hit": true,
+          "matched_tags": [
+            "Artificial Intelligence",
+            "Cyberpunk",
+            "Dystopian Sci-Fi",
+            "Sci-Fi"
+          ],
+          "all_tags": [
+            "Action",
+            "Artificial Intelligence",
+            "Cyber Thriller",
+            "Cyberpunk",
+            "Drama",
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Thriller"
+          ],
+          "score": 0.5061553120613098
+        }
+      ]
+    }
+  },
+  {
+    "query": "Sci-Fi",
+    "label": "Sci-Fi(英文)",
+    "relevant_tags": [
+      "Alien Invasion",
+      "Artificial Intelligence",
+      "Cyberpunk",
+      "Dystopian Sci-Fi",
+      "Mecha",
+      "Sci-Fi",
+      "Sci-Fi Epic",
+      "Space Sci-Fi",
+      "Steampunk",
+      "Time Travel"
+    ],
+    "keyword": {
+      "hits": 3,
+      "precision": 0.3,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 1,
+          "title": "Once Upon a Time... in Hollywood",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Comedy",
+            "Drama",
+            "Period Drama",
+            "Showbiz Drama"
+          ],
+          "score": null
+        },
+        {
+          "rank": 2,
+          "movie_id": 2,
+          "title": "Mission: Impossible - Dead Reckoning Part One",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Action",
+            "Action Epic",
+            "Adventure",
+            "Adventure Epic",
+            "Spy",
+            "Thriller"
+          ],
+          "score": null
+        },
+        {
+          "rank": 3,
+          "movie_id": 3,
+          "title": "John Wick: Chapter 4",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Action",
+            "Action Epic",
+            "Crime",
+            "Gun Fu",
+            "One-Person Army Action",
+            "Thriller"
+          ],
+          "score": null
+        },
+        {
+          "rank": 4,
+          "movie_id": 4,
+          "title": "Watchmen",
+          "hit": true,
+          "matched_tags": [
+            "Dystopian Sci-Fi",
+            "Sci-Fi"
+          ],
+          "all_tags": [
+            "Action",
+            "Drama",
+            "Dystopian Sci-Fi",
+            "Mystery",
+            "Sci-Fi",
+            "Superhero"
+          ],
+          "score": null
+        },
+        {
+          "rank": 5,
+          "movie_id": 5,
+          "title": "The Fifth Element",
+          "hit": true,
+          "matched_tags": [
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Action",
+            "Adventure",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "score": null
+        },
+        {
+          "rank": 6,
+          "movie_id": 6,
+          "title": "Blue Is the Warmest Colour",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Coming-of-Age",
+            "Drama",
+            "Romance",
+            "Steamy Romance"
+          ],
+          "score": null
+        },
+        {
+          "rank": 7,
+          "movie_id": 7,
+          "title": "The Others",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Horror",
+            "Mystery",
+            "Period Drama",
+            "Psychological Horror",
+            "Psychological Thriller",
+            "Supernatural Horror",
+            "Suspense Mystery",
+            "Thriller"
+          ],
+          "score": null
+        },
+        {
+          "rank": 8,
+          "movie_id": 8,
+          "title": "Hell or High Water",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Contemporary Western",
+            "Crime",
+            "Drama",
+            "Heist",
+            "Police Procedural",
+            "Thriller",
+            "Tragedy",
+            "Western"
+          ],
+          "score": null
+        },
+        {
+          "rank": 9,
+          "movie_id": 9,
+          "title": "Minority Report",
+          "hit": true,
+          "matched_tags": [
+            "Cyberpunk",
+            "Dystopian Sci-Fi",
+            "Sci-Fi"
+          ],
+          "all_tags": [
+            "Action",
+            "Conspiracy Thriller",
+            "Crime",
+            "Cyber Thriller",
+            "Cyberpunk",
+            "Dystopian Sci-Fi",
+            "Mystery",
+            "Psychological Thriller",
+            "Sci-Fi",
+            "Suspense Mystery"
+          ],
+          "score": null
+        },
+        {
+          "rank": 10,
+          "movie_id": 11,
+          "title": "Anatomy of a Fall",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Crime",
+            "Drama",
+            "Legal Drama",
+            "Legal Thriller",
+            "Psychological Drama",
+            "Psychological Thriller",
+            "Thriller"
+          ],
+          "score": null
+        }
+      ]
+    },
+    "minilm": {
+      "hits": 9,
+      "precision": 0.9,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 875,
+          "title": "2001: A Space Odyssey",
+          "hit": true,
+          "matched_tags": [
+            "Artificial Intelligence",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Adventure",
+            "Adventure Epic",
+            "Artificial Intelligence",
+            "Epic",
+            "Psychological Drama",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "score": 0.5150639414787292
+        },
+        {
+          "rank": 2,
+          "movie_id": 432,
+          "title": "Solaris",
+          "hit": true,
+          "matched_tags": [
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Adventure",
+            "Adventure Epic",
+            "Drama",
+            "Epic",
+            "Mystery",
+            "Psychological Drama",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "score": 0.5081089735031128
+        },
+        {
+          "rank": 3,
+          "movie_id": 387,
+          "title": "Arrival",
+          "hit": true,
+          "matched_tags": [
+            "Alien Invasion",
+            "Sci-Fi",
+            "Sci-Fi Epic"
+          ],
+          "all_tags": [
+            "Alien Invasion",
+            "Drama",
+            "Epic",
+            "Mystery",
+            "Psychological Drama",
+            "Sci-Fi",
+            "Sci-Fi Epic"
+          ],
+          "score": 0.45794206857681274
+        },
+        {
+          "rank": 4,
+          "movie_id": 74,
+          "title": "Ex Machina",
+          "hit": true,
+          "matched_tags": [
+            "Artificial Intelligence",
+            "Sci-Fi"
+          ],
+          "all_tags": [
+            "Artificial Intelligence",
+            "Drama",
+            "Psychological Thriller",
+            "Sci-Fi",
+            "Thriller"
+          ],
+          "score": 0.4573281705379486
+        },
+        {
+          "rank": 5,
+          "movie_id": 404,
+          "title": "E.T. the Extra-Terrestrial",
+          "hit": true,
+          "matched_tags": [
+            "Sci-Fi",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Adventure",
+            "Coming-of-Age",
+            "Family",
+            "Sci-Fi",
+            "Space Sci-Fi"
+          ],
+          "score": 0.4454707205295563
+        },
+        {
+          "rank": 6,
+          "movie_id": 276,
+          "title": "Brazil",
+          "hit": true,
+          "matched_tags": [
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Steampunk"
+          ],
+          "all_tags": [
+            "Dark Comedy",
+            "Drama",
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Steampunk",
+            "Thriller"
+          ],
+          "score": 0.44134289026260376
+        },
+        {
+          "rank": 7,
+          "movie_id": 325,
+          "title": "The Right Stuff",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Adventure",
+            "Biography",
+            "Drama",
+            "Epic",
+            "Historical Epic",
+            "History"
+          ],
+          "score": 0.4261022210121155
+        },
+        {
+          "rank": 8,
+          "movie_id": 661,
+          "title": "Blade Runner",
+          "hit": true,
+          "matched_tags": [
+            "Artificial Intelligence",
+            "Cyberpunk",
+            "Dystopian Sci-Fi",
+            "Sci-Fi"
+          ],
+          "all_tags": [
+            "Action",
+            "Artificial Intelligence",
+            "Cyber Thriller",
+            "Cyberpunk",
+            "Drama",
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Thriller"
+          ],
+          "score": 0.4256277084350586
+        },
+        {
+          "rank": 9,
+          "movie_id": 937,
+          "title": "Alien",
+          "hit": true,
+          "matched_tags": [
+            "Alien Invasion",
+            "Cyberpunk",
+            "Sci-Fi",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Alien Invasion",
+            "Body Horror",
+            "Cyberpunk",
+            "Horror",
+            "Monster Horror",
+            "Sci-Fi",
+            "Space Sci-Fi",
+            "Tragedy"
+          ],
+          "score": 0.4248107671737671
+        },
+        {
+          "rank": 10,
+          "movie_id": 97,
+          "title": "Star Trek Into Darkness",
+          "hit": true,
+          "matched_tags": [
+            "Sci-Fi",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Action",
+            "Adventure",
+            "Sci-Fi",
+            "Space Sci-Fi"
+          ],
+          "score": 0.4212246537208557
+        }
+      ]
+    },
+    "qwen3vl": {
+      "hits": 10,
+      "precision": 1.0,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 937,
+          "title": "Alien",
+          "hit": true,
+          "matched_tags": [
+            "Alien Invasion",
+            "Cyberpunk",
+            "Sci-Fi",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Alien Invasion",
+            "Body Horror",
+            "Cyberpunk",
+            "Horror",
+            "Monster Horror",
+            "Sci-Fi",
+            "Space Sci-Fi",
+            "Tragedy"
+          ],
+          "score": 0.5631973147392273
+        },
+        {
+          "rank": 2,
+          "movie_id": 670,
+          "title": "The Terminator",
+          "hit": true,
+          "matched_tags": [
+            "Artificial Intelligence",
+            "Cyberpunk",
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Time Travel"
+          ],
+          "all_tags": [
+            "Action",
+            "Adventure",
+            "Artificial Intelligence",
+            "Cyberpunk",
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Time Travel",
+            "Urban Adventure"
+          ],
+          "score": 0.5513508319854736
+        },
+        {
+          "rank": 3,
+          "movie_id": 412,
+          "title": "District 9",
+          "hit": true,
+          "matched_tags": [
+            "Alien Invasion",
+            "Sci-Fi",
+            "Sci-Fi Epic"
+          ],
+          "all_tags": [
+            "Action",
+            "Alien Invasion",
+            "Political Drama",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Thriller"
+          ],
+          "score": 0.5381867289543152
+        },
+        {
+          "rank": 4,
+          "movie_id": 276,
+          "title": "Brazil",
+          "hit": true,
+          "matched_tags": [
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Steampunk"
+          ],
+          "all_tags": [
+            "Dark Comedy",
+            "Drama",
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Steampunk",
+            "Thriller"
+          ],
+          "score": 0.5351368188858032
+        },
+        {
+          "rank": 5,
+          "movie_id": 908,
+          "title": "Aliens",
+          "hit": true,
+          "matched_tags": [
+            "Alien Invasion",
+            "Cyberpunk",
+            "Sci-Fi",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Action",
+            "Adventure",
+            "Alien Invasion",
+            "Cyberpunk",
+            "Horror",
+            "Monster Horror",
+            "Sci-Fi",
+            "Space Sci-Fi",
+            "Survival",
+            "Tragedy"
+          ],
+          "score": 0.5335075855255127
+        },
+        {
+          "rank": 6,
+          "movie_id": 5,
+          "title": "The Fifth Element",
+          "hit": true,
+          "matched_tags": [
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Action",
+            "Adventure",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "score": 0.531691312789917
+        },
+        {
+          "rank": 7,
+          "movie_id": 661,
+          "title": "Blade Runner",
+          "hit": true,
+          "matched_tags": [
+            "Artificial Intelligence",
+            "Cyberpunk",
+            "Dystopian Sci-Fi",
+            "Sci-Fi"
+          ],
+          "all_tags": [
+            "Action",
+            "Artificial Intelligence",
+            "Cyber Thriller",
+            "Cyberpunk",
+            "Drama",
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Thriller"
+          ],
+          "score": 0.5305896401405334
+        },
+        {
+          "rank": 8,
+          "movie_id": 177,
+          "title": "The Day the Earth Stood Still",
+          "hit": true,
+          "matched_tags": [
+            "Alien Invasion",
+            "Sci-Fi",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Alien Invasion",
+            "Drama",
+            "Sci-Fi",
+            "Space Sci-Fi"
+          ],
+          "score": 0.5221798419952393
+        },
+        {
+          "rank": 9,
+          "movie_id": 890,
+          "title": "Metropolis",
+          "hit": true,
+          "matched_tags": [
+            "Dystopian Sci-Fi",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Steampunk"
+          ],
+          "all_tags": [
+            "Drama",
+            "Dystopian Sci-Fi",
+            "Epic",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Steampunk"
+          ],
+          "score": 0.5201419591903687
+        },
+        {
+          "rank": 10,
+          "movie_id": 875,
+          "title": "2001: A Space Odyssey",
+          "hit": true,
+          "matched_tags": [
+            "Artificial Intelligence",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "all_tags": [
+            "Adventure",
+            "Adventure Epic",
+            "Artificial Intelligence",
+            "Epic",
+            "Psychological Drama",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "score": 0.5191494226455688
+        }
+      ]
+    }
+  },
+  {
+    "query": "爱情",
+    "label": "爱情(中文)",
+    "relevant_tags": [
+      "Dark Romance",
+      "Feel-Good Romance",
+      "Holiday Romance",
+      "Romance",
+      "Romantic Comedy",
+      "Romantic Epic",
+      "Steamy Romance",
+      "Teen Romance",
+      "Tragic Romance"
+    ],
+    "keyword": {
+      "hits": 0,
+      "precision": 0.0,
+      "items": [
+        {
+          "rank": 1,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 2,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 3,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 4,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 5,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 6,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 7,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 8,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 9,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 10,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        }
+      ]
+    },
+    "minilm": {
+      "hits": 3,
+      "precision": 0.3,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 588,
+          "title": "The Tale of The Princess Kaguya",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Coming-of-Age",
+            "Fairy Tale",
+            "Hand-Drawn Animation",
+            "Iyashikei",
+            "Period Drama",
+            "Teen Drama",
+            "Teen Fantasy",
+            "Tragedy"
+          ],
+          "score": 0.21594418585300446
+        },
+        {
+          "rank": 2,
+          "movie_id": 915,
+          "title": "Your Name.",
+          "hit": true,
+          "matched_tags": [
+            "Romance"
+          ],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Drama",
+            "Fantasy",
+            "Hand-Drawn Animation",
+            "Psychological Drama",
+            "Romance",
+            "Shōjo"
+          ],
+          "score": 0.2082700878381729
+        },
+        {
+          "rank": 3,
+          "movie_id": 290,
+          "title": "Kiki's Delivery Service",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Family",
+            "Fantasy",
+            "Hand-Drawn Animation",
+            "Iyashikei"
+          ],
+          "score": 0.20614826679229736
+        },
+        {
+          "rank": 4,
+          "movie_id": 479,
+          "title": "3-Iron",
+          "hit": true,
+          "matched_tags": [
+            "Feel-Good Romance",
+            "Romance"
+          ],
+          "all_tags": [
+            "Crime",
+            "Drama",
+            "Feel-Good Romance",
+            "Romance"
+          ],
+          "score": 0.20085427165031433
+        },
+        {
+          "rank": 5,
+          "movie_id": 712,
+          "title": "Yi Yi",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama"
+          ],
+          "score": 0.2008364498615265
+        },
+        {
+          "rank": 6,
+          "movie_id": 751,
+          "title": "Farewell My Concubine",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Romantic Epic",
+            "Tragic Romance"
+          ],
+          "all_tags": [
+            "Drama",
+            "Epic",
+            "Music",
+            "Period Drama",
+            "Political Drama",
+            "Romance",
+            "Romantic Epic",
+            "Tragic Romance",
+            "Workplace Drama"
+          ],
+          "score": 0.19770720601081848
+        },
+        {
+          "rank": 7,
+          "movie_id": 892,
+          "title": "Ikiru",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama",
+            "Psychological Drama",
+            "Tragedy"
+          ],
+          "score": 0.1976790577173233
+        },
+        {
+          "rank": 8,
+          "movie_id": 598,
+          "title": "Nobody Knows",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Coming-of-Age",
+            "Drama",
+            "Psychological Drama"
+          ],
+          "score": 0.196851909160614
+        },
+        {
+          "rank": 9,
+          "movie_id": 582,
+          "title": "Silenced",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Crime",
+            "Drama",
+            "Thriller",
+            "Tragedy",
+            "True Crime"
+          ],
+          "score": 0.19175267219543457
+        },
+        {
+          "rank": 10,
+          "movie_id": 769,
+          "title": "Black",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama"
+          ],
+          "score": 0.1892225742340088
+        }
+      ]
+    },
+    "qwen3vl": {
+      "hits": 9,
+      "precision": 0.9,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 219,
+          "title": "The Notebook",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Romantic Epic"
+          ],
+          "all_tags": [
+            "Drama",
+            "Romance",
+            "Romantic Epic"
+          ],
+          "score": 0.5639257431030273
+        },
+        {
+          "rank": 2,
+          "movie_id": 867,
+          "title": "Eternal Sunshine of the Spotless Mind",
+          "hit": true,
+          "matched_tags": [
+            "Dark Romance",
+            "Romance"
+          ],
+          "all_tags": [
+            "Dark Romance",
+            "Drama",
+            "Psychological Drama",
+            "Romance",
+            "Sci-Fi"
+          ],
+          "score": 0.551007091999054
+        },
+        {
+          "rank": 3,
+          "movie_id": 673,
+          "title": "Before Sunrise",
+          "hit": true,
+          "matched_tags": [
+            "Romance"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Drama",
+            "Romance"
+          ],
+          "score": 0.5491616129875183
+        },
+        {
+          "rank": 4,
+          "movie_id": 764,
+          "title": "A Short Film About Love",
+          "hit": true,
+          "matched_tags": [
+            "Romance"
+          ],
+          "all_tags": [
+            "Drama",
+            "Romance"
+          ],
+          "score": 0.5445284843444824
+        },
+        {
+          "rank": 5,
+          "movie_id": 617,
+          "title": "Dilwale Dulhania Le Jayenge",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Romantic Comedy"
+          ],
+          "all_tags": [
+            "Drama",
+            "Romance",
+            "Romantic Comedy"
+          ],
+          "score": 0.5445166826248169
+        },
+        {
+          "rank": 6,
+          "movie_id": 750,
+          "title": "Barfi!",
+          "hit": true,
+          "matched_tags": [
+            "Romance"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Drama",
+            "Romance"
+          ],
+          "score": 0.5443487763404846
+        },
+        {
+          "rank": 7,
+          "movie_id": 198,
+          "title": "The Broken Circle Breakdown",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Tragic Romance"
+          ],
+          "all_tags": [
+            "Drama",
+            "Music",
+            "Romance",
+            "Tragedy",
+            "Tragic Romance"
+          ],
+          "score": 0.5379762649536133
+        },
+        {
+          "rank": 8,
+          "movie_id": 530,
+          "title": "Magnolia",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama",
+            "Epic",
+            "Psychological Drama"
+          ],
+          "score": 0.5327301621437073
+        },
+        {
+          "rank": 9,
+          "movie_id": 676,
+          "title": "In the Mood for Love",
+          "hit": true,
+          "matched_tags": [
+            "Dark Romance",
+            "Romance",
+            "Tragic Romance"
+          ],
+          "all_tags": [
+            "Dark Romance",
+            "Drama",
+            "Romance",
+            "Tragic Romance"
+          ],
+          "score": 0.5298004746437073
+        },
+        {
+          "rank": 10,
+          "movie_id": 878,
+          "title": "Amélie",
+          "hit": true,
+          "matched_tags": [
+            "Feel-Good Romance",
+            "Romance",
+            "Romantic Comedy"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Feel-Good Romance",
+            "Quirky Comedy",
+            "Romance",
+            "Romantic Comedy"
+          ],
+          "score": 0.5278663039207458
+        }
+      ]
+    }
+  },
+  {
+    "query": "Romance",
+    "label": "Romance(英文)",
+    "relevant_tags": [
+      "Dark Romance",
+      "Feel-Good Romance",
+      "Holiday Romance",
+      "Romance",
+      "Romantic Comedy",
+      "Romantic Epic",
+      "Steamy Romance",
+      "Teen Romance",
+      "Tragic Romance"
+    ],
+    "keyword": {
+      "hits": 6,
+      "precision": 0.6,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 219,
+          "title": "The Notebook",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Romantic Epic"
+          ],
+          "all_tags": [
+            "Drama",
+            "Romance",
+            "Romantic Epic"
+          ],
+          "score": null
+        },
+        {
+          "rank": 2,
+          "movie_id": 315,
+          "title": "Charade",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Romantic Comedy"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Cozy Mystery",
+            "Mystery",
+            "Romance",
+            "Romantic Comedy",
+            "Thriller"
+          ],
+          "score": null
+        },
+        {
+          "rank": 3,
+          "movie_id": 321,
+          "title": "Cabaret",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Tragic Romance"
+          ],
+          "all_tags": [
+            "Drama",
+            "Music",
+            "Musical",
+            "Period Drama",
+            "Romance",
+            "Tragedy",
+            "Tragic Romance"
+          ],
+          "score": null
+        },
+        {
+          "rank": 4,
+          "movie_id": 400,
+          "title": "True Romance",
+          "hit": true,
+          "matched_tags": [
+            "Dark Romance",
+            "Romance"
+          ],
+          "all_tags": [
+            "Crime",
+            "Dark Romance",
+            "Drama",
+            "Drug Crime",
+            "Romance",
+            "Thriller"
+          ],
+          "score": null
+        },
+        {
+          "rank": 5,
+          "movie_id": 616,
+          "title": "Sweet Smell of Success",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama",
+            "Film Noir"
+          ],
+          "score": null
+        },
+        {
+          "rank": 6,
+          "movie_id": 624,
+          "title": "A Matter of Life and Death",
+          "hit": true,
+          "matched_tags": [
+            "Romance"
+          ],
+          "all_tags": [
+            "Drama",
+            "Fantasy",
+            "Romance",
+            "Supernatural Fantasy",
+            "War"
+          ],
+          "score": null
+        },
+        {
+          "rank": 7,
+          "movie_id": 819,
+          "title": "Gone with the Wind",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Romantic Epic",
+            "Tragic Romance"
+          ],
+          "all_tags": [
+            "Costume Drama",
+            "Drama",
+            "Epic",
+            "Period Drama",
+            "Romance",
+            "Romantic Epic",
+            "Tragic Romance",
+            "War",
+            "War Epic"
+          ],
+          "score": null
+        },
+        {
+          "rank": 8,
+          "movie_id": 1,
+          "title": "Once Upon a Time... in Hollywood",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Comedy",
+            "Drama",
+            "Period Drama",
+            "Showbiz Drama"
+          ],
+          "score": null
+        },
+        {
+          "rank": 9,
+          "movie_id": 2,
+          "title": "Mission: Impossible - Dead Reckoning Part One",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Action",
+            "Action Epic",
+            "Adventure",
+            "Adventure Epic",
+            "Spy",
+            "Thriller"
+          ],
+          "score": null
+        },
+        {
+          "rank": 10,
+          "movie_id": 3,
+          "title": "John Wick: Chapter 4",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Action",
+            "Action Epic",
+            "Crime",
+            "Gun Fu",
+            "One-Person Army Action",
+            "Thriller"
+          ],
+          "score": null
+        }
+      ]
+    },
+    "minilm": {
+      "hits": 10,
+      "precision": 1.0,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 676,
+          "title": "In the Mood for Love",
+          "hit": true,
+          "matched_tags": [
+            "Dark Romance",
+            "Romance",
+            "Tragic Romance"
+          ],
+          "all_tags": [
+            "Dark Romance",
+            "Drama",
+            "Romance",
+            "Tragic Romance"
+          ],
+          "score": 0.5355187654495239
+        },
+        {
+          "rank": 2,
+          "movie_id": 362,
+          "title": "Head-On",
+          "hit": true,
+          "matched_tags": [
+            "Dark Romance",
+            "Romance"
+          ],
+          "all_tags": [
+            "Dark Romance",
+            "Drama",
+            "Psychological Drama",
+            "Romance",
+            "Tragedy"
+          ],
+          "score": 0.46269816160202026
+        },
+        {
+          "rank": 3,
+          "movie_id": 464,
+          "title": "Talk to Her",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Steamy Romance"
+          ],
+          "all_tags": [
+            "Drama",
+            "Mystery",
+            "Romance",
+            "Steamy Romance"
+          ],
+          "score": 0.4502030611038208
+        },
+        {
+          "rank": 4,
+          "movie_id": 696,
+          "title": "Before Sunset",
+          "hit": true,
+          "matched_tags": [
+            "Feel-Good Romance",
+            "Romance"
+          ],
+          "all_tags": [
+            "Drama",
+            "Feel-Good Romance",
+            "Romance"
+          ],
+          "score": 0.43267691135406494
+        },
+        {
+          "rank": 5,
+          "movie_id": 219,
+          "title": "The Notebook",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Romantic Epic"
+          ],
+          "all_tags": [
+            "Drama",
+            "Romance",
+            "Romantic Epic"
+          ],
+          "score": 0.4322400689125061
+        },
+        {
+          "rank": 6,
+          "movie_id": 777,
+          "title": "Sunrise",
+          "hit": true,
+          "matched_tags": [
+            "Dark Romance",
+            "Romance"
+          ],
+          "all_tags": [
+            "Dark Romance",
+            "Drama",
+            "Psychological Drama",
+            "Romance"
+          ],
+          "score": 0.42453861236572266
+        },
+        {
+          "rank": 7,
+          "movie_id": 143,
+          "title": "Flipped",
+          "hit": true,
+          "matched_tags": [
+            "Feel-Good Romance",
+            "Romance"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Drama",
+            "Feel-Good Romance",
+            "Romance"
+          ],
+          "score": 0.4198758006095886
+        },
+        {
+          "rank": 8,
+          "movie_id": 900,
+          "title": "Premam",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Romantic Comedy"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Drama",
+            "Romance",
+            "Romantic Comedy"
+          ],
+          "score": 0.41763466596603394
+        },
+        {
+          "rank": 9,
+          "movie_id": 479,
+          "title": "3-Iron",
+          "hit": true,
+          "matched_tags": [
+            "Feel-Good Romance",
+            "Romance"
+          ],
+          "all_tags": [
+            "Crime",
+            "Drama",
+            "Feel-Good Romance",
+            "Romance"
+          ],
+          "score": 0.4166114926338196
+        },
+        {
+          "rank": 10,
+          "movie_id": 729,
+          "title": "Wild Strawberries",
+          "hit": true,
+          "matched_tags": [
+            "Romance"
+          ],
+          "all_tags": [
+            "Drama",
+            "Psychological Drama",
+            "Romance"
+          ],
+          "score": 0.40504541993141174
+        }
+      ]
+    },
+    "qwen3vl": {
+      "hits": 9,
+      "precision": 0.9,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 565,
+          "title": "Roman Holiday",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Romantic Comedy"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Drama",
+            "Romance",
+            "Romantic Comedy"
+          ],
+          "score": 0.6041148900985718
+        },
+        {
+          "rank": 2,
+          "movie_id": 673,
+          "title": "Before Sunrise",
+          "hit": true,
+          "matched_tags": [
+            "Romance"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Drama",
+            "Romance"
+          ],
+          "score": 0.6029232740402222
+        },
+        {
+          "rank": 3,
+          "movie_id": 617,
+          "title": "Dilwale Dulhania Le Jayenge",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Romantic Comedy"
+          ],
+          "all_tags": [
+            "Drama",
+            "Romance",
+            "Romantic Comedy"
+          ],
+          "score": 0.5811611413955688
+        },
+        {
+          "rank": 4,
+          "movie_id": 219,
+          "title": "The Notebook",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Romantic Epic"
+          ],
+          "all_tags": [
+            "Drama",
+            "Romance",
+            "Romantic Epic"
+          ],
+          "score": 0.5795585513114929
+        },
+        {
+          "rank": 5,
+          "movie_id": 198,
+          "title": "The Broken Circle Breakdown",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Tragic Romance"
+          ],
+          "all_tags": [
+            "Drama",
+            "Music",
+            "Romance",
+            "Tragedy",
+            "Tragic Romance"
+          ],
+          "score": 0.5479700565338135
+        },
+        {
+          "rank": 6,
+          "movie_id": 506,
+          "title": "Dev.D",
+          "hit": true,
+          "matched_tags": [
+            "Romance",
+            "Tragic Romance"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Coming-of-Age",
+            "Drama",
+            "Romance",
+            "Tragic Romance"
+          ],
+          "score": 0.5378903150558472
+        },
+        {
+          "rank": 7,
+          "movie_id": 878,
+          "title": "Amélie",
+          "hit": true,
+          "matched_tags": [
+            "Feel-Good Romance",
+            "Romance",
+            "Romantic Comedy"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Feel-Good Romance",
+            "Quirky Comedy",
+            "Romance",
+            "Romantic Comedy"
+          ],
+          "score": 0.5373039841651917
+        },
+        {
+          "rank": 8,
+          "movie_id": 400,
+          "title": "True Romance",
+          "hit": true,
+          "matched_tags": [
+            "Dark Romance",
+            "Romance"
+          ],
+          "all_tags": [
+            "Crime",
+            "Dark Romance",
+            "Drama",
+            "Drug Crime",
+            "Romance",
+            "Thriller"
+          ],
+          "score": 0.5355677008628845
+        },
+        {
+          "rank": 9,
+          "movie_id": 72,
+          "title": "Lost in Translation",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Comedy",
+            "Coming-of-Age",
+            "Drama"
+          ],
+          "score": 0.5332772135734558
+        },
+        {
+          "rank": 10,
+          "movie_id": 867,
+          "title": "Eternal Sunshine of the Spotless Mind",
+          "hit": true,
+          "matched_tags": [
+            "Dark Romance",
+            "Romance"
+          ],
+          "all_tags": [
+            "Dark Romance",
+            "Drama",
+            "Psychological Drama",
+            "Romance",
+            "Sci-Fi"
+          ],
+          "score": 0.5308147668838501
+        }
+      ]
+    }
+  },
+  {
+    "query": "动作",
+    "label": "动作(中文)",
+    "relevant_tags": [
+      "Action",
+      "Action Epic",
+      "Car Action",
+      "Kung Fu",
+      "Martial Arts",
+      "Wuxia"
+    ],
+    "keyword": {
+      "hits": 0,
+      "precision": 0.0,
+      "items": [
+        {
+          "rank": 1,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 2,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 3,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 4,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 5,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 6,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 7,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 8,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 9,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 10,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        }
+      ]
+    },
+    "minilm": {
+      "hits": 0,
+      "precision": 0.0,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 588,
+          "title": "The Tale of The Princess Kaguya",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Coming-of-Age",
+            "Fairy Tale",
+            "Hand-Drawn Animation",
+            "Iyashikei",
+            "Period Drama",
+            "Teen Drama",
+            "Teen Fantasy",
+            "Tragedy"
+          ],
+          "score": 0.21594418585300446
+        },
+        {
+          "rank": 2,
+          "movie_id": 915,
+          "title": "Your Name.",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Drama",
+            "Fantasy",
+            "Hand-Drawn Animation",
+            "Psychological Drama",
+            "Romance",
+            "Shōjo"
+          ],
+          "score": 0.2082700878381729
+        },
+        {
+          "rank": 3,
+          "movie_id": 290,
+          "title": "Kiki's Delivery Service",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Family",
+            "Fantasy",
+            "Hand-Drawn Animation",
+            "Iyashikei"
+          ],
+          "score": 0.20614826679229736
+        },
+        {
+          "rank": 4,
+          "movie_id": 479,
+          "title": "3-Iron",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Crime",
+            "Drama",
+            "Feel-Good Romance",
+            "Romance"
+          ],
+          "score": 0.20085427165031433
+        },
+        {
+          "rank": 5,
+          "movie_id": 712,
+          "title": "Yi Yi",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama"
+          ],
+          "score": 0.2008364498615265
+        },
+        {
+          "rank": 6,
+          "movie_id": 751,
+          "title": "Farewell My Concubine",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama",
+            "Epic",
+            "Music",
+            "Period Drama",
+            "Political Drama",
+            "Romance",
+            "Romantic Epic",
+            "Tragic Romance",
+            "Workplace Drama"
+          ],
+          "score": 0.19770720601081848
+        },
+        {
+          "rank": 7,
+          "movie_id": 892,
+          "title": "Ikiru",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama",
+            "Psychological Drama",
+            "Tragedy"
+          ],
+          "score": 0.1976790577173233
+        },
+        {
+          "rank": 8,
+          "movie_id": 598,
+          "title": "Nobody Knows",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Coming-of-Age",
+            "Drama",
+            "Psychological Drama"
+          ],
+          "score": 0.196851909160614
+        },
+        {
+          "rank": 9,
+          "movie_id": 582,
+          "title": "Silenced",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Crime",
+            "Drama",
+            "Thriller",
+            "Tragedy",
+            "True Crime"
+          ],
+          "score": 0.19175267219543457
+        },
+        {
+          "rank": 10,
+          "movie_id": 769,
+          "title": "Black",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama"
+          ],
+          "score": 0.1892225742340088
+        }
+      ]
+    },
+    "qwen3vl": {
+      "hits": 9,
+      "precision": 0.9,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 795,
+          "title": "Kill Bill: Vol. 1",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Kung Fu",
+            "Martial Arts"
+          ],
+          "all_tags": [
+            "Action",
+            "Crime",
+            "Kung Fu",
+            "Martial Arts",
+            "One-Person Army Action",
+            "Thriller"
+          ],
+          "score": 0.5514782667160034
+        },
+        {
+          "rank": 2,
+          "movie_id": 227,
+          "title": "Drive",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Car Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Car Action",
+            "Drama",
+            "One-Person Army Action"
+          ],
+          "score": 0.5415294170379639
+        },
+        {
+          "rank": 3,
+          "movie_id": 805,
+          "title": "Die Hard",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Dark Comedy",
+            "Disaster",
+            "Holiday",
+            "One-Person Army Action",
+            "Thriller"
+          ],
+          "score": 0.5134111046791077
+        },
+        {
+          "rank": 4,
+          "movie_id": 837,
+          "title": "Yojimbo",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Drama",
+            "One-Person Army Action",
+            "Period Drama",
+            "Samurai",
+            "Thriller"
+          ],
+          "score": 0.5121274590492249
+        },
+        {
+          "rank": 5,
+          "movie_id": 3,
+          "title": "John Wick: Chapter 4",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Action Epic"
+          ],
+          "all_tags": [
+            "Action",
+            "Action Epic",
+            "Crime",
+            "Gun Fu",
+            "One-Person Army Action",
+            "Thriller"
+          ],
+          "score": 0.5054094791412354
+        },
+        {
+          "rank": 6,
+          "movie_id": 541,
+          "title": "Kill Bill: Vol. 2",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Kung Fu",
+            "Martial Arts"
+          ],
+          "all_tags": [
+            "Action",
+            "Crime",
+            "Kung Fu",
+            "Martial Arts",
+            "One-Person Army Action",
+            "Thriller"
+          ],
+          "score": 0.48094892501831055
+        },
+        {
+          "rank": 7,
+          "movie_id": 441,
+          "title": "Hero",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Martial Arts",
+            "Wuxia"
+          ],
+          "all_tags": [
+            "Action",
+            "Adventure",
+            "Drama",
+            "Martial Arts",
+            "Wuxia"
+          ],
+          "score": 0.4802201986312866
+        },
+        {
+          "rank": 8,
+          "movie_id": 736,
+          "title": "Sholay",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Action Epic"
+          ],
+          "all_tags": [
+            "Action",
+            "Action Epic",
+            "Adventure",
+            "Comedy",
+            "Crime",
+            "Drama",
+            "Epic",
+            "Musical",
+            "Thriller",
+            "Tragedy"
+          ],
+          "score": 0.47603970766067505
+        },
+        {
+          "rank": 9,
+          "movie_id": 69,
+          "title": "Argo",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Biography",
+            "Docudrama",
+            "Drama",
+            "History",
+            "Period Drama",
+            "Political Drama",
+            "Political Thriller",
+            "Thriller"
+          ],
+          "score": 0.47419804334640503
+        },
+        {
+          "rank": 10,
+          "movie_id": 5,
+          "title": "The Fifth Element",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Adventure",
+            "Sci-Fi",
+            "Sci-Fi Epic",
+            "Space Sci-Fi"
+          ],
+          "score": 0.473518967628479
+        }
+      ]
+    }
+  },
+  {
+    "query": "Action",
+    "label": "Action(英文)",
+    "relevant_tags": [
+      "Action",
+      "Action Epic",
+      "Car Action",
+      "Kung Fu",
+      "Martial Arts",
+      "Wuxia"
+    ],
+    "keyword": {
+      "hits": 6,
+      "precision": 0.6,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 199,
+          "title": "Key Largo",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Crime",
+            "Drama",
+            "Film Noir",
+            "Thriller"
+          ],
+          "score": null
+        },
+        {
+          "rank": 2,
+          "movie_id": 227,
+          "title": "Drive",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Car Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Car Action",
+            "Drama",
+            "One-Person Army Action"
+          ],
+          "score": null
+        },
+        {
+          "rank": 3,
+          "movie_id": 519,
+          "title": "The Incredibles",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Adventure",
+            "Animation",
+            "Computer Animation",
+            "Family",
+            "Superhero"
+          ],
+          "score": null
+        },
+        {
+          "rank": 4,
+          "movie_id": 797,
+          "title": "Taxi Driver",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Crime",
+            "Drama",
+            "Psychological Drama"
+          ],
+          "score": null
+        },
+        {
+          "rank": 5,
+          "movie_id": 873,
+          "title": "Toy Story",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Adventure",
+            "Animation",
+            "Buddy Comedy",
+            "Comedy",
+            "Computer Animation",
+            "Family",
+            "Fantasy",
+            "Supernatural Fantasy",
+            "Urban Adventure"
+          ],
+          "score": null
+        },
+        {
+          "rank": 6,
+          "movie_id": 893,
+          "title": "Judgment at Nuremberg",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama",
+            "History",
+            "Legal Drama",
+            "War"
+          ],
+          "score": null
+        },
+        {
+          "rank": 7,
+          "movie_id": 906,
+          "title": "Avengers: Endgame",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Adventure",
+            "Sci-Fi",
+            "Space Sci-Fi",
+            "Superhero",
+            "Time Travel",
+            "Tragedy"
+          ],
+          "score": null
+        },
+        {
+          "rank": 8,
+          "movie_id": 1,
+          "title": "Once Upon a Time... in Hollywood",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Comedy",
+            "Drama",
+            "Period Drama",
+            "Showbiz Drama"
+          ],
+          "score": null
+        },
+        {
+          "rank": 9,
+          "movie_id": 2,
+          "title": "Mission: Impossible - Dead Reckoning Part One",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Action Epic"
+          ],
+          "all_tags": [
+            "Action",
+            "Action Epic",
+            "Adventure",
+            "Adventure Epic",
+            "Spy",
+            "Thriller"
+          ],
+          "score": null
+        },
+        {
+          "rank": 10,
+          "movie_id": 3,
+          "title": "John Wick: Chapter 4",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Action Epic"
+          ],
+          "all_tags": [
+            "Action",
+            "Action Epic",
+            "Crime",
+            "Gun Fu",
+            "One-Person Army Action",
+            "Thriller"
+          ],
+          "score": null
+        }
+      ]
+    },
+    "minilm": {
+      "hits": 8,
+      "precision": 0.8,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 898,
+          "title": "Vikram",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Crime",
+            "Gun Fu",
+            "One-Person Army Action",
+            "Thriller"
+          ],
+          "score": 0.36168840527534485
+        },
+        {
+          "rank": 2,
+          "movie_id": 854,
+          "title": "Uri: The Surgical Strike",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Action Epic"
+          ],
+          "all_tags": [
+            "Action",
+            "Action Epic",
+            "Drama",
+            "History",
+            "War"
+          ],
+          "score": 0.34112560749053955
+        },
+        {
+          "rank": 3,
+          "movie_id": 3,
+          "title": "John Wick: Chapter 4",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Action Epic"
+          ],
+          "all_tags": [
+            "Action",
+            "Action Epic",
+            "Crime",
+            "Gun Fu",
+            "One-Person Army Action",
+            "Thriller"
+          ],
+          "score": 0.32654428482055664
+        },
+        {
+          "rank": 4,
+          "movie_id": 370,
+          "title": "Lakshya",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Coming-of-Age",
+            "Drama",
+            "Romance",
+            "War"
+          ],
+          "score": 0.287514328956604
+        },
+        {
+          "rank": 5,
+          "movie_id": 847,
+          "title": "Kantara",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Adventure",
+            "Drama",
+            "One-Person Army Action",
+            "Thriller"
+          ],
+          "score": 0.28213879466056824
+        },
+        {
+          "rank": 6,
+          "movie_id": 647,
+          "title": "The Breath",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Drama",
+            "Thriller",
+            "War"
+          ],
+          "score": 0.27241501212120056
+        },
+        {
+          "rank": 7,
+          "movie_id": 559,
+          "title": "Do the Right Thing",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Comedy",
+            "Dark Comedy",
+            "Drama",
+            "Tragedy"
+          ],
+          "score": 0.26622816920280457
+        },
+        {
+          "rank": 8,
+          "movie_id": 227,
+          "title": "Drive",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Car Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Car Action",
+            "Drama",
+            "One-Person Army Action"
+          ],
+          "score": 0.2647903263568878
+        },
+        {
+          "rank": 9,
+          "movie_id": 636,
+          "title": "Sanjuro",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Drama",
+            "Samurai",
+            "Thriller"
+          ],
+          "score": 0.262085497379303
+        },
+        {
+          "rank": 10,
+          "movie_id": 196,
+          "title": "Evil",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama",
+            "Psychological Drama"
+          ],
+          "score": 0.25827279686927795
+        }
+      ]
+    },
+    "qwen3vl": {
+      "hits": 10,
+      "precision": 1.0,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 227,
+          "title": "Drive",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Car Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Car Action",
+            "Drama",
+            "One-Person Army Action"
+          ],
+          "score": 0.5548582673072815
+        },
+        {
+          "rank": 2,
+          "movie_id": 805,
+          "title": "Die Hard",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Dark Comedy",
+            "Disaster",
+            "Holiday",
+            "One-Person Army Action",
+            "Thriller"
+          ],
+          "score": 0.5404725074768066
+        },
+        {
+          "rank": 3,
+          "movie_id": 795,
+          "title": "Kill Bill: Vol. 1",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Kung Fu",
+            "Martial Arts"
+          ],
+          "all_tags": [
+            "Action",
+            "Crime",
+            "Kung Fu",
+            "Martial Arts",
+            "One-Person Army Action",
+            "Thriller"
+          ],
+          "score": 0.538339376449585
+        },
+        {
+          "rank": 4,
+          "movie_id": 3,
+          "title": "John Wick: Chapter 4",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Action Epic"
+          ],
+          "all_tags": [
+            "Action",
+            "Action Epic",
+            "Crime",
+            "Gun Fu",
+            "One-Person Army Action",
+            "Thriller"
+          ],
+          "score": 0.5078813433647156
+        },
+        {
+          "rank": 5,
+          "movie_id": 58,
+          "title": "Mission: Impossible - Fallout",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Action Epic"
+          ],
+          "all_tags": [
+            "Action",
+            "Action Epic",
+            "Adventure",
+            "Globetrotting Adventure",
+            "Spy",
+            "Thriller"
+          ],
+          "score": 0.5033654570579529
+        },
+        {
+          "rank": 6,
+          "movie_id": 837,
+          "title": "Yojimbo",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Drama",
+            "One-Person Army Action",
+            "Period Drama",
+            "Samurai",
+            "Thriller"
+          ],
+          "score": 0.4923698902130127
+        },
+        {
+          "rank": 7,
+          "movie_id": 898,
+          "title": "Vikram",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Crime",
+            "Gun Fu",
+            "One-Person Army Action",
+            "Thriller"
+          ],
+          "score": 0.4826185703277588
+        },
+        {
+          "rank": 8,
+          "movie_id": 79,
+          "title": "Man on Fire",
+          "hit": true,
+          "matched_tags": [
+            "Action"
+          ],
+          "all_tags": [
+            "Action",
+            "Crime",
+            "Drama",
+            "Thriller",
+            "Tragedy"
+          ],
+          "score": 0.47980672121047974
+        },
+        {
+          "rank": 9,
+          "movie_id": 68,
+          "title": "Black Hawk Down",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Action Epic"
+          ],
+          "all_tags": [
+            "Action",
+            "Action Epic",
+            "Docudrama",
+            "Drama",
+            "Epic",
+            "Historical Epic",
+            "History",
+            "Tragedy",
+            "War",
+            "War Epic"
+          ],
+          "score": 0.4769590497016907
+        },
+        {
+          "rank": 10,
+          "movie_id": 736,
+          "title": "Sholay",
+          "hit": true,
+          "matched_tags": [
+            "Action",
+            "Action Epic"
+          ],
+          "all_tags": [
+            "Action",
+            "Action Epic",
+            "Adventure",
+            "Comedy",
+            "Crime",
+            "Drama",
+            "Epic",
+            "Musical",
+            "Thriller",
+            "Tragedy"
+          ],
+          "score": 0.476596474647522
+        }
+      ]
+    }
+  },
+  {
+    "query": "恐怖",
+    "label": "恐怖(中文)",
+    "relevant_tags": [
+      "B-Horror",
+      "Body Horror",
+      "Folk Horror",
+      "Horror",
+      "Monster Horror",
+      "Psychological Horror",
+      "Slasher Horror",
+      "Splatter Horror",
+      "Supernatural Horror",
+      "Vampire Horror",
+      "Witch Horror",
+      "Zombie Horror"
+    ],
+    "keyword": {
+      "hits": 0,
+      "precision": 0.0,
+      "items": [
+        {
+          "rank": 1,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 2,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 3,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 4,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 5,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 6,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 7,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 8,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 9,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 10,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        }
+      ]
+    },
+    "minilm": {
+      "hits": 0,
+      "precision": 0.0,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 588,
+          "title": "The Tale of The Princess Kaguya",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Coming-of-Age",
+            "Fairy Tale",
+            "Hand-Drawn Animation",
+            "Iyashikei",
+            "Period Drama",
+            "Teen Drama",
+            "Teen Fantasy",
+            "Tragedy"
+          ],
+          "score": 0.21594418585300446
+        },
+        {
+          "rank": 2,
+          "movie_id": 915,
+          "title": "Your Name.",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Drama",
+            "Fantasy",
+            "Hand-Drawn Animation",
+            "Psychological Drama",
+            "Romance",
+            "Shōjo"
+          ],
+          "score": 0.2082700878381729
+        },
+        {
+          "rank": 3,
+          "movie_id": 290,
+          "title": "Kiki's Delivery Service",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Family",
+            "Fantasy",
+            "Hand-Drawn Animation",
+            "Iyashikei"
+          ],
+          "score": 0.20614826679229736
+        },
+        {
+          "rank": 4,
+          "movie_id": 479,
+          "title": "3-Iron",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Crime",
+            "Drama",
+            "Feel-Good Romance",
+            "Romance"
+          ],
+          "score": 0.20085427165031433
+        },
+        {
+          "rank": 5,
+          "movie_id": 712,
+          "title": "Yi Yi",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama"
+          ],
+          "score": 0.2008364498615265
+        },
+        {
+          "rank": 6,
+          "movie_id": 751,
+          "title": "Farewell My Concubine",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama",
+            "Epic",
+            "Music",
+            "Period Drama",
+            "Political Drama",
+            "Romance",
+            "Romantic Epic",
+            "Tragic Romance",
+            "Workplace Drama"
+          ],
+          "score": 0.19770720601081848
+        },
+        {
+          "rank": 7,
+          "movie_id": 892,
+          "title": "Ikiru",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama",
+            "Psychological Drama",
+            "Tragedy"
+          ],
+          "score": 0.1976790577173233
+        },
+        {
+          "rank": 8,
+          "movie_id": 598,
+          "title": "Nobody Knows",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Coming-of-Age",
+            "Drama",
+            "Psychological Drama"
+          ],
+          "score": 0.196851909160614
+        },
+        {
+          "rank": 9,
+          "movie_id": 582,
+          "title": "Silenced",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Crime",
+            "Drama",
+            "Thriller",
+            "Tragedy",
+            "True Crime"
+          ],
+          "score": 0.19175267219543457
+        },
+        {
+          "rank": 10,
+          "movie_id": 769,
+          "title": "Black",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama"
+          ],
+          "score": 0.1892225742340088
+        }
+      ]
+    },
+    "qwen3vl": {
+      "hits": 9,
+      "precision": 0.9,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 7,
+          "title": "The Others",
+          "hit": true,
+          "matched_tags": [
+            "Horror",
+            "Psychological Horror",
+            "Supernatural Horror"
+          ],
+          "all_tags": [
+            "Horror",
+            "Mystery",
+            "Period Drama",
+            "Psychological Horror",
+            "Psychological Thriller",
+            "Supernatural Horror",
+            "Suspense Mystery",
+            "Thriller"
+          ],
+          "score": 0.549879789352417
+        },
+        {
+          "rank": 2,
+          "movie_id": 802,
+          "title": "The Thing",
+          "hit": true,
+          "matched_tags": [
+            "Body Horror",
+            "Horror",
+            "Monster Horror",
+            "Psychological Horror",
+            "Supernatural Horror"
+          ],
+          "all_tags": [
+            "Alien Invasion",
+            "Body Horror",
+            "Horror",
+            "Monster Horror",
+            "Mystery",
+            "Psychological Horror",
+            "Sci-Fi",
+            "Supernatural Horror",
+            "Suspense Mystery",
+            "Tragedy"
+          ],
+          "score": 0.5415136218070984
+        },
+        {
+          "rank": 3,
+          "movie_id": 296,
+          "title": "Night of the Living Dead",
+          "hit": true,
+          "matched_tags": [
+            "B-Horror",
+            "Horror",
+            "Splatter Horror",
+            "Supernatural Horror",
+            "Zombie Horror"
+          ],
+          "all_tags": [
+            "B-Horror",
+            "Horror",
+            "Splatter Horror",
+            "Supernatural Horror",
+            "Survival",
+            "Thriller",
+            "Zombie Horror"
+          ],
+          "score": 0.540431022644043
+        },
+        {
+          "rank": 4,
+          "movie_id": 548,
+          "title": "Rosemary's Baby",
+          "hit": true,
+          "matched_tags": [
+            "Horror",
+            "Psychological Horror",
+            "Supernatural Horror"
+          ],
+          "all_tags": [
+            "Drama",
+            "Horror",
+            "Psychological Drama",
+            "Psychological Horror",
+            "Supernatural Horror"
+          ],
+          "score": 0.5401355624198914
+        },
+        {
+          "rank": 5,
+          "movie_id": 189,
+          "title": "Wait Until Dark",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Psychological Thriller",
+            "Thriller"
+          ],
+          "score": 0.5354120135307312
+        },
+        {
+          "rank": 6,
+          "movie_id": 73,
+          "title": "Halloween",
+          "hit": true,
+          "matched_tags": [
+            "B-Horror",
+            "Horror",
+            "Slasher Horror"
+          ],
+          "all_tags": [
+            "B-Horror",
+            "Horror",
+            "Slasher Horror",
+            "Teen Horror",
+            "Thriller"
+          ],
+          "score": 0.5323344469070435
+        },
+        {
+          "rank": 7,
+          "movie_id": 910,
+          "title": "The Shining",
+          "hit": true,
+          "matched_tags": [
+            "Horror",
+            "Psychological Horror",
+            "Supernatural Horror"
+          ],
+          "all_tags": [
+            "Drama",
+            "Horror",
+            "Psychological Drama",
+            "Psychological Horror",
+            "Supernatural Horror"
+          ],
+          "score": 0.5258409380912781
+        },
+        {
+          "rank": 8,
+          "movie_id": 674,
+          "title": "The Exorcist",
+          "hit": true,
+          "matched_tags": [
+            "Body Horror",
+            "Horror",
+            "Psychological Horror",
+            "Supernatural Horror"
+          ],
+          "all_tags": [
+            "Body Horror",
+            "Horror",
+            "Psychological Drama",
+            "Psychological Horror",
+            "Supernatural Horror",
+            "Tragedy"
+          ],
+          "score": 0.5241450071334839
+        },
+        {
+          "rank": 9,
+          "movie_id": 306,
+          "title": "Nosferatu: A Symphony of Horror",
+          "hit": true,
+          "matched_tags": [
+            "Folk Horror",
+            "Horror",
+            "Supernatural Horror",
+            "Vampire Horror"
+          ],
+          "all_tags": [
+            "Dark Fantasy",
+            "Fantasy",
+            "Folk Horror",
+            "Horror",
+            "Supernatural Horror",
+            "Vampire Horror"
+          ],
+          "score": 0.5212305188179016
+        },
+        {
+          "rank": 10,
+          "movie_id": 217,
+          "title": "Get Out",
+          "hit": true,
+          "matched_tags": [
+            "Body Horror",
+            "Folk Horror",
+            "Horror",
+            "Psychological Horror"
+          ],
+          "all_tags": [
+            "Body Horror",
+            "Dark Comedy",
+            "Folk Horror",
+            "Horror",
+            "Mystery",
+            "Psychological Horror",
+            "Psychological Thriller",
+            "Suspense Mystery",
+            "Thriller"
+          ],
+          "score": 0.5134284496307373
+        }
+      ]
+    }
+  },
+  {
+    "query": "喜剧",
+    "label": "喜剧(中文)",
+    "relevant_tags": [
+      "Buddy Comedy",
+      "Comedy",
+      "Dark Comedy",
+      "Farce",
+      "High-Concept Comedy",
+      "Parody",
+      "Quirky Comedy",
+      "Raunchy Comedy",
+      "Romantic Comedy",
+      "Screwball Comedy",
+      "Sketch Comedy",
+      "Slapstick",
+      "Teen Comedy"
+    ],
+    "keyword": {
+      "hits": 0,
+      "precision": 0.0,
+      "items": [
+        {
+          "rank": 1,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 2,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 3,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 4,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 5,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 6,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 7,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 8,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 9,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        },
+        {
+          "rank": 10,
+          "hit": false,
+          "matched_tags": [],
+          "score": null
+        }
+      ]
+    },
+    "minilm": {
+      "hits": 0,
+      "precision": 0.0,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 588,
+          "title": "The Tale of The Princess Kaguya",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Coming-of-Age",
+            "Fairy Tale",
+            "Hand-Drawn Animation",
+            "Iyashikei",
+            "Period Drama",
+            "Teen Drama",
+            "Teen Fantasy",
+            "Tragedy"
+          ],
+          "score": 0.21594418585300446
+        },
+        {
+          "rank": 2,
+          "movie_id": 915,
+          "title": "Your Name.",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Drama",
+            "Fantasy",
+            "Hand-Drawn Animation",
+            "Psychological Drama",
+            "Romance",
+            "Shōjo"
+          ],
+          "score": 0.2082700878381729
+        },
+        {
+          "rank": 3,
+          "movie_id": 290,
+          "title": "Kiki's Delivery Service",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Animation",
+            "Anime",
+            "Family",
+            "Fantasy",
+            "Hand-Drawn Animation",
+            "Iyashikei"
+          ],
+          "score": 0.20614826679229736
+        },
+        {
+          "rank": 4,
+          "movie_id": 479,
+          "title": "3-Iron",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Crime",
+            "Drama",
+            "Feel-Good Romance",
+            "Romance"
+          ],
+          "score": 0.20085427165031433
+        },
+        {
+          "rank": 5,
+          "movie_id": 712,
+          "title": "Yi Yi",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama"
+          ],
+          "score": 0.2008364498615265
+        },
+        {
+          "rank": 6,
+          "movie_id": 751,
+          "title": "Farewell My Concubine",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama",
+            "Epic",
+            "Music",
+            "Period Drama",
+            "Political Drama",
+            "Romance",
+            "Romantic Epic",
+            "Tragic Romance",
+            "Workplace Drama"
+          ],
+          "score": 0.19770720601081848
+        },
+        {
+          "rank": 7,
+          "movie_id": 892,
+          "title": "Ikiru",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama",
+            "Psychological Drama",
+            "Tragedy"
+          ],
+          "score": 0.1976790577173233
+        },
+        {
+          "rank": 8,
+          "movie_id": 598,
+          "title": "Nobody Knows",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Coming-of-Age",
+            "Drama",
+            "Psychological Drama"
+          ],
+          "score": 0.196851909160614
+        },
+        {
+          "rank": 9,
+          "movie_id": 582,
+          "title": "Silenced",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Crime",
+            "Drama",
+            "Thriller",
+            "Tragedy",
+            "True Crime"
+          ],
+          "score": 0.19175267219543457
+        },
+        {
+          "rank": 10,
+          "movie_id": 769,
+          "title": "Black",
+          "hit": false,
+          "matched_tags": [],
+          "all_tags": [
+            "Drama"
+          ],
+          "score": 0.1892225742340088
+        }
+      ]
+    },
+    "qwen3vl": {
+      "hits": 10,
+      "precision": 1.0,
+      "items": [
+        {
+          "rank": 1,
+          "movie_id": 502,
+          "title": "Sullivan's Travels",
+          "hit": true,
+          "matched_tags": [
+            "Comedy",
+            "Screwball Comedy",
+            "Slapstick"
+          ],
+          "all_tags": [
+            "Adventure",
+            "Comedy",
+            "Drama",
+            "Romance",
+            "Satire",
+            "Screwball Comedy",
+            "Showbiz Drama",
+            "Slapstick"
+          ],
+          "score": 0.5547209978103638
+        },
+        {
+          "rank": 2,
+          "movie_id": 17,
+          "title": "Office Space",
+          "hit": true,
+          "matched_tags": [
+            "Comedy",
+            "Dark Comedy",
+            "Quirky Comedy"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Dark Comedy",
+            "Quirky Comedy",
+            "Satire"
+          ],
+          "score": 0.5504682064056396
+        },
+        {
+          "rank": 3,
+          "movie_id": 57,
+          "title": "Airplane!",
+          "hit": true,
+          "matched_tags": [
+            "Comedy",
+            "Dark Comedy",
+            "Farce",
+            "Parody",
+            "Slapstick"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Dark Comedy",
+            "Farce",
+            "Parody",
+            "Satire",
+            "Slapstick"
+          ],
+          "score": 0.5362056493759155
+        },
+        {
+          "rank": 4,
+          "movie_id": 815,
+          "title": "Monty Python and the Holy Grail",
+          "hit": true,
+          "matched_tags": [
+            "Comedy",
+            "Farce",
+            "Parody",
+            "Sketch Comedy",
+            "Slapstick"
+          ],
+          "all_tags": [
+            "Adventure",
+            "Comedy",
+            "Fantasy",
+            "Farce",
+            "Parody",
+            "Quest",
+            "Satire",
+            "Sketch Comedy",
+            "Slapstick",
+            "Sword & Sorcery"
+          ],
+          "score": 0.5268356800079346
+        },
+        {
+          "rank": 5,
+          "movie_id": 483,
+          "title": "Harvey",
+          "hit": true,
+          "matched_tags": [
+            "Comedy",
+            "Screwball Comedy"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Drama",
+            "Fantasy",
+            "Screwball Comedy"
+          ],
+          "score": 0.5261799097061157
+        },
+        {
+          "rank": 6,
+          "movie_id": 882,
+          "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+          "hit": true,
+          "matched_tags": [
+            "Comedy",
+            "Dark Comedy",
+            "Farce",
+            "Quirky Comedy"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Dark Comedy",
+            "Farce",
+            "Political Drama",
+            "Quirky Comedy",
+            "Satire",
+            "Tragedy",
+            "War"
+          ],
+          "score": 0.514182984828949
+        },
+        {
+          "rank": 7,
+          "movie_id": 312,
+          "title": "Ed Wood",
+          "hit": true,
+          "matched_tags": [
+            "Comedy",
+            "Dark Comedy",
+            "Quirky Comedy"
+          ],
+          "all_tags": [
+            "Biography",
+            "Comedy",
+            "Dark Comedy",
+            "Docudrama",
+            "Drama",
+            "Period Drama",
+            "Quirky Comedy",
+            "Showbiz Drama"
+          ],
+          "score": 0.5138204097747803
+        },
+        {
+          "rank": 8,
+          "movie_id": 230,
+          "title": "Ferris Bueller's Day Off",
+          "hit": true,
+          "matched_tags": [
+            "Buddy Comedy",
+            "Comedy",
+            "Teen Comedy"
+          ],
+          "all_tags": [
+            "Buddy Comedy",
+            "Comedy",
+            "Satire",
+            "Teen Comedy"
+          ],
+          "score": 0.5131149291992188
+        },
+        {
+          "rank": 9,
+          "movie_id": 23,
+          "title": "My Cousin Vinny",
+          "hit": true,
+          "matched_tags": [
+            "Comedy"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Crime",
+            "Legal Drama"
+          ],
+          "score": 0.5121469497680664
+        },
+        {
+          "rank": 10,
+          "movie_id": 717,
+          "title": "PK",
+          "hit": true,
+          "matched_tags": [
+            "Comedy",
+            "Quirky Comedy"
+          ],
+          "all_tags": [
+            "Comedy",
+            "Drama",
+            "Musical",
+            "Quest",
+            "Quirky Comedy",
+            "Satire",
+            "Sci-Fi"
+          ],
+          "score": 0.5081490278244019
+        }
+      ]
+    }
+  }
+]
